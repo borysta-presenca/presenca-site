@@ -200,6 +200,21 @@ export function evaluateSiteReadiness({
       }
     }
 
+    for (const requiredTermsMarker of [
+      'Versão 3.0',
+      '2026-11-v3',
+      'Conta WhatsApp do Cliente',
+      'Implantação Completa',
+      '24 (vinte e quatro) meses',
+      'Lei nº 13.787/2018',
+      'Resolução CD/ANPD nº 32/2026',
+      '5 (cinco) anos',
+    ]) {
+      if (!termsHtml.includes(requiredTermsMarker)) {
+        errors.push(`[LGPD-03] termos-de-uso.html is missing required Terms/DPA/Order 3.0 content (${requiredTermsMarker}).`);
+      }
+    }
+
     const privacyHashes = [...privacyHtml.matchAll(/<code>([0-9a-f]{64})<\/code>/gi)].map((m) => m[1].toLowerCase());
     const termsMatch = termsHtml.match(/Termos de Uso[^<]*<\/strong>\s*<code>([0-9a-f]{64})<\/code>/i);
     const dpaMatch = termsHtml.match(/Anexo I \/ DPA[^<]*<\/strong>\s*<code>([0-9a-f]{64})<\/code>/i);

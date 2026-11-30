@@ -31,7 +31,7 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
   }
 }
 
-test('passes on develop with V2.0 legal pages published (no LGPD-01 warnings) when corporate data, CSP, and /app/ paths are valid', () => {
+test('passes on develop with V3.0 legal pages published (no LGPD-01 warnings) when corporate data, CSP, and /app/ paths are valid', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-dev-'));
   try {
     copyFixtureSite(tmp, 'dev.presenca.borysta.com');
@@ -166,12 +166,16 @@ test('validates JSON-LD in index.html, CSP init.js hash bridge, and referral san
   assert.match(siteCss, /\.figs__note\s*\{[^}]*font-size:\s*14px;/, '.figs__note must respect 14px minimum font-size');
 });
 
-test('enforces Privacy Policy 3.0 content, clean legal headers (no sales@), and distinct per-document SHA-256 hashes', () => {
+test('enforces Legal V3.0 content (Privacy Policy 3.0 + Terms/DPA/Order 3.0), clean legal headers (no sales@), and distinct per-document SHA-256 hashes', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-legal-v3-'));
   try {
     copyFixtureSite(tmp, 'presenca.borysta.com');
     const clean = evaluateSiteReadiness({ rootDir: tmp, baseRef: 'main', refName: 'homol', enforceProd: true });
     assert.equal(clean.ok, true, `Expected clean prod legal V3 to pass, got: ${clean.errors.join('; ')}`);
+
+    const termsContent = readFileSync(join(tmp, 'termos-de-uso.html'), 'utf8');
+    assert.ok(termsContent.includes('eef2ec0c36d44207e8073281a603a06f71e7ac323e7d8640a3de9e672576bdbe'));
+    assert.ok(termsContent.includes('9f3951fb183a404d8c4611508158a8f7225f45c2393463dd626078502a7dbba3'));
 
     // Adding sales@ to a legal page must fail
     const withSales = readFileSync(join(tmp, 'politica-de-privacidade.html'), 'utf8').replace(
