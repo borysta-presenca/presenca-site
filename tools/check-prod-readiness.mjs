@@ -97,8 +97,12 @@ export function evaluateSiteReadiness({
     ['llms.txt', llmsTxt],
     ['llms-full.txt', llmsFullTxt],
   ]) {
-    if (!content.includes('Pix Automático')) {
-      errors.push(`[LGPD-02] ${name} must list Pix Automático among official payment methods.`);
+    // Pix Automático is switched off until Asaas enables it (Decision Log Borysta, 19.11.2026).
+    if (content.includes('Pix Automático')) {
+      errors.push(`[LGPD-02] ${name} must not advertise Pix Automático while it is switched off.`);
+    }
+    if (!content.includes('boleto bancário')) {
+      errors.push(`[LGPD-02] ${name} must list Pix and boleto bancário as payment methods.`);
     }
   }
 
