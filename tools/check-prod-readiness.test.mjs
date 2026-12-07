@@ -9,6 +9,7 @@ import {
   TERMS_DRAFT_EXCEPTION_UNTIL,
   TERMS_DRAFT_NOTICE_TEXT,
 } from './check-prod-readiness.mjs';
+import { evaluateGeoConsistency, syncGeoArtifacts } from './sync-geo.mjs';
 
 const WITHIN_DRAFT_WINDOW = new Date('2026-12-10T12:00:00Z');
 const ON_DRAFT_DEADLINE = new Date(`${TERMS_DRAFT_EXCEPTION_UNTIL}T23:59:59Z`);
@@ -369,6 +370,45 @@ test('W3 LGPD-01 exception allows exact draft notice ONLY on termos-de-uso.html 
     });
     assert.equal(extraPlaceholderBlocked.ok, false);
     assert.ok(extraPlaceholderBlocked.errors.some((e) => e.includes('[LGPD-01] termos-de-uso.html')));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('GEO sync & consistency guard detects payment drift, em dashes in ai-plugin.json, and repairs drift with syncGeoArtifacts', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-geo-sync-'));
+  try {
+    copyFixtureSite(tmp, 'dev.presenca.borysta.com');
+    const initial = evaluateGeoConsistency({ rootDir: tmp });
+    assert.equal(initial.ok, true, `Expected clean GEO consistency, got: ${initial.errors.join('; ')}`);
+
+    // 1. Introduce payment drift in llms.txt + em dash in ai-plugin.json
+    writeFileSync(
+      join(tmp, 'llms.txt'),
+      readFileSync(join(tmp, 'llms.txt'), 'utf8').replace('Pix Automático, Pix e boleto bancário.', 'Pix apenas.'),
+      'utf8',
+    );
+    writeFileSync(
+      join(tmp, '.well-known/ai-plugin.json'),
+      readFileSync(join(tmp, '.well-known/ai-plugin.json'), 'utf8').replace('Presença:', 'Presença —'),
+      'utf8',
+    );
+
+    const drifted = evaluateGeoConsistency({ rootDir: tmp });
+    assert.equal(drifted.ok, false);
+    assert.ok(drifted.errors.some((e) => e.includes('[GEO] llms.txt payment methods drifted')));
+    assert.ok(drifted.errors.some((e) => e.includes('[GEO] .well-known/ai-plugin.json contains a long em dash')));
+
+    // 2. Clean ai-plugin.json em dash and run syncGeoArtifacts({ write: true }) to auto-repair llms.txt/llms-full.txt/sitemap.xml
+    writeFileSync(
+      join(tmp, '.well-known/ai-plugin.json'),
+      readFileSync(join(tmp, '.well-known/ai-plugin.json'), 'utf8').replace('Presença —', 'Presença:'),
+      'utf8',
+    );
+    const synced = syncGeoArtifacts({ rootDir: tmp, write: true, nowIsoDate: '2026-12-07' });
+    assert.equal(synced.ok, true, `Expected syncGeoArtifacts to repair drift, got: ${synced.errors.join('; ')}`);
+    assert.ok(synced.changed.includes('llms.txt'));
+    assert.ok(readFileSync(join(tmp, 'llms-full.txt'), 'utf8').includes('> Última atualização: 2026-12-07'));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
