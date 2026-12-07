@@ -23,16 +23,33 @@ import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export const TERMS_DRAFT_NOTICE_TEXT =
+  'Minuta em revisão jurídica. Esta versão 3.0 pode receber ajustes.';
+
+export const TERMS_DRAFT_EXCEPTION_UNTIL = '2026-12-14';
+
+const DRAFT_MARKER_RE = /revis[aã]o jur[ií]dica|minuta para revis[aã]o|nota da minuta|n[aã]o publicada/i;
+
+function toIsoDateUtc(input) {
+  const d = input instanceof Date ? input : new Date(input);
+  if (Number.isNaN(d.getTime())) {
+    throw new Error(`Invalid date supplied to evaluateSiteReadiness: ${String(input)}`);
+  }
+  return d.toISOString().slice(0, 10);
+}
+
 export function evaluateSiteReadiness({
   rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..'),
   baseRef = process.env.GITHUB_BASE_REF || '',
   refName = process.env.GITHUB_REF_NAME || '',
   enforceProd = false,
+  now = new Date(),
 } = {}) {
   const effectiveTarget = enforceProd ? 'main' : baseRef || refName;
   const isMainTarget = effectiveTarget === 'main';
   const isHomolTarget = effectiveTarget === 'homol';
   const isDevelopTarget = effectiveTarget === 'develop';
+  const nowIsoDate = toIsoDateUtc(now);
   const errors = [];
   const warnings = [];
 
@@ -97,9 +114,8 @@ export function evaluateSiteReadiness({
     ['llms.txt', llmsTxt],
     ['llms-full.txt', llmsFullTxt],
   ]) {
-    // Pix Automático is switched off until Asaas enables it (Decision Log Borysta, 19.11.2026).
-    if (content.includes('Pix Automático')) {
-      errors.push(`[LGPD-02] ${name} must not advertise Pix Automático while it is switched off.`);
+    if (!content.includes('Pix Automático')) {
+      errors.push(`[LGPD-02] ${name} must list Pix Automático among official payment methods.`);
     }
     if (!content.includes('boleto bancário')) {
       errors.push(`[LGPD-02] ${name} must list Pix and boleto bancário as payment methods.`);
@@ -164,20 +180,52 @@ export function evaluateSiteReadiness({
   }
 
   // 3. LGPD-01: Legal pages placeholder, draft markers & noindex check (warning on develop/homol, hard block on main)
-  const isDraftOrStub = (html) => {
-    const hasPlaceholder = /revis[aã]o jur[ií]dica|minuta para revis[aã]o|nota da minuta|n[aã]o publicada/i.test(html);
+  // Temporary time-boxed exception (W3): allows the exact approved draft notice on termos-de-uso.html ONLY
+  // until TERMS_DRAFT_EXCEPTION_UNTIL (inclusive). politica-de-privacidade.html remains unconditionally blocked.
+  const inspectLegalDraftState = (name, html) => {
     const hasNoIndex = /noindex/i.test(html);
     const textLength = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
-    return hasPlaceholder || hasNoIndex || textLength < 1200;
+    const hasApprovedTermsNotice =
+      name === 'termos-de-uso.html' && html.includes(TERMS_DRAFT_NOTICE_TEXT);
+    const htmlWithoutApprovedNotice = hasApprovedTermsNotice
+      ? html.replace(TERMS_DRAFT_NOTICE_TEXT, '')
+      : html;
+    const hasDisallowedPlaceholder = DRAFT_MARKER_RE.test(htmlWithoutApprovedNotice);
+    const isStubOrDisallowedDraft = hasDisallowedPlaceholder || hasNoIndex || textLength < 1200;
+    const isTemporaryTermsExceptionActive =
+      hasApprovedTermsNotice && !isStubOrDisallowedDraft && nowIsoDate <= TERMS_DRAFT_EXCEPTION_UNTIL;
+    const isTemporaryTermsExceptionExpired =
+      hasApprovedTermsNotice && !isStubOrDisallowedDraft && nowIsoDate > TERMS_DRAFT_EXCEPTION_UNTIL;
+
+    return {
+      textLength,
+      hasApprovedTermsNotice,
+      isStubOrDisallowedDraft,
+      isTemporaryTermsExceptionActive,
+      isTemporaryTermsExceptionExpired,
+    };
   };
 
-  for (const [name, html] of [
-    ['politica-de-privacidade.html', privacyHtml],
-    ['termos-de-uso.html', termsHtml],
+  const privacyState = inspectLegalDraftState('politica-de-privacidade.html', privacyHtml);
+  const termsState = inspectLegalDraftState('termos-de-uso.html', termsHtml);
+
+  for (const [name, html, state] of [
+    ['politica-de-privacidade.html', privacyHtml, privacyState],
+    ['termos-de-uso.html', termsHtml, termsState],
   ]) {
-    const textLength = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
-    if (isDraftOrStub(html)) {
-      const msg = `[LGPD-01] ${name} is still in placeholder/draft/noindex state (textLength=${textLength}). Must contain full legal text before merging to main.`;
+    if (state.isStubOrDisallowedDraft) {
+      const msg = `[LGPD-01] ${name} is still in placeholder/draft/noindex state (textLength=${state.textLength}). Must contain full legal text before merging to main.`;
+      if (isMainTarget) {
+        errors.push(msg);
+      } else {
+        warnings.push(msg);
+      }
+    } else if (state.isTemporaryTermsExceptionActive) {
+      warnings.push(
+        `[LGPD-01] ${name} carries temporary approved draft notice (allowed until ${TERMS_DRAFT_EXCEPTION_UNTIL}).`,
+      );
+    } else if (state.isTemporaryTermsExceptionExpired) {
+      const msg = `[LGPD-01] ${name} temporary draft notice exception expired on ${TERMS_DRAFT_EXCEPTION_UNTIL}. Remove the draft notice before merging to main.`;
       if (isMainTarget) {
         errors.push(msg);
       } else {
@@ -190,7 +238,7 @@ export function evaluateSiteReadiness({
     }
   }
 
-  if (isMainTarget || (!isDraftOrStub(privacyHtml) && !isDraftOrStub(termsHtml))) {
+  if (isMainTarget || (!privacyState.isStubOrDisallowedDraft && !termsState.isStubOrDisallowedDraft)) {
     for (const requiredMarker of [
       'Versão 3.0',
       '27 de novembro de 2026',
