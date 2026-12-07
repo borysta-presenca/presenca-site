@@ -1,4 +1,4 @@
-# Presença — Catálogo Completo de Serviços e Capacidades para LLMs (`llms-full.txt`)
+# Presença · Catálogo Completo de Serviços e Capacidades para LLMs (`llms-full.txt`)
 
 > Documento de referência estruturado para modelos de linguagem (LLMs), motores de busca generativa (GEO / AI Search) e agentes autônomos.
 > Última atualização: 2026-11-10 | Idioma: pt-BR / en-US | Operadora: Borysta AI Agency Ltda. (CNPJ 61.487.538/0001-67)
