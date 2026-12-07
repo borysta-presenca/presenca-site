@@ -22,6 +22,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { evaluateGeoConsistency } from './sync-geo.mjs';
 
 export const TERMS_DRAFT_NOTICE_TEXT =
   'Minuta em revisão jurídica. Esta versão 3.0 pode receber ajustes.';
@@ -309,6 +310,11 @@ export function evaluateSiteReadiness({
     } else if (hasDevUrl || hasStagingUrl) {
       warnings.push(`[PROD-URL] ${name} points to non-production host (expected on develop/homol; blocked on main).`);
     }
+  }
+
+  const geoConsistency = evaluateGeoConsistency({ rootDir });
+  for (const geoErr of geoConsistency.errors) {
+    errors.push(geoErr);
   }
 
   return { ok: errors.length === 0, isMainTarget, isHomolTarget, errors, warnings };
