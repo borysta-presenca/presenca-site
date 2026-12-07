@@ -249,7 +249,9 @@ h2.center { max-width: 22ch; margin-inline: auto; }
 .legal h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
 .legal__lead { margin-top: 18px; max-width: 44em; font-size: 18px; color: var(--muted); }
 .legal__meta { margin-top: 28px; padding: 20px 24px; border-radius: var(--r); background: var(--grey); display: grid; gap: 6px; font-size: 15px; }
+.legal__meta > div { min-width: 0; }
 .legal__meta strong { color: var(--navy); }
+.legal__meta code, .legal__lead code { overflow-wrap: anywhere; word-break: break-all; }
 .legal__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .legal__doc { margin-top: 48px; }
 .legal__doc h2 { margin-top: 56px; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.18; }

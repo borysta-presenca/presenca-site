@@ -8,7 +8,7 @@ The public website of Presença, the smart schedule with an AI assistant by Bory
 | --- | --- |
 | `index.html` | The page (round 3, 25.10.2026, changed in round 4 on 26.10.2026), built on the structure of a large Brazilian fintech landing page in Presença's colours: white header, navy hero with the sign-up card and the office film up to the right edge, without and with Presença as a switch over three drawn situations, the clinic in a notebook and a phone with six features in fine frames and the payment methods, the platform inside (seven tabs with real screens of the demo clinic) and one example message, who it is for, the demo figures with the counter, the segments as wordmarks, the professional's day on the phone, five questions with the button to all questions, and the footer with the contact block and the legal pages |
 | `duvidas.html` | All questions (the five of the home page and eight more), with the header and footer of the home page |
-| `politica-de-privacidade.html`, `termos-de-uso.html` | Privacy policy and terms of use, linked in the footer of every page. Until the reviewed texts arrive they show the notice "Texto em revisão jurídica" and carry `noindex` |
+| `politica-de-privacidade.html`, `termos-de-uso.html` | Privacy policy (V3.0, final) and Terms of Use / Order / DPA (V3.0, carrying a temporary draft notice until final legal review), linked in the footer of every page and listed in `sitemap.xml` |
 | `assets/site.css` | All styles. Colours and the one radius are tokens at the top, the parts follow in the order of the page, the widths (1180, 960, 720 px) come last |
 | `assets/init.js` | Pre-paint `.js` class toggle (strict CSP `script-src 'self'`) and automatic redirect of legacy root hash URLs (`/#/login`, `/#/convite/...`) to `/app/#/...` |
 | `assets/site.js` | The living parts: mobile menu, the menu mark for the section in view, the hero film with its pause button, the pictures that open once, the switch between without and with, the counter, tabs, the agenda before and after, and the sign-up card. The page reads and works without it |
@@ -36,10 +36,10 @@ All "Entrar" buttons lead straight to the application's single login screen (`/a
 
 ## Deploying (Terraform + S3 + GitHub Actions OIDC)
 
-Infrastructure is managed via Terraform in `infra/terraform/` (`environments/dev` in `us-east-1`, `environments/staging` and dormant `environments/prod` in `sa-east-1`), mirroring the `presenca` monorepo:
+Infrastructure is managed via Terraform in `infra/terraform/` (`environments/dev` in `us-east-1`, `environments/staging` and `environments/prod` in `sa-east-1`), mirroring the `presenca` monorepo:
 - **Dev (`develop` → `https://dev.presenca.borysta.com`):** `.github/workflows/ci.yml` (`deploy-dev`) syncs static assets via OIDC to private bucket `presenca-site-dev-351495784017` and refreshes `/opt/presenca/site` on the Dev EC2 Caddy proxy via AWS SSM. The Landing Page at `/` is public (no Basic Auth); `/app/*` prompts Basic Auth.
 - **Homologação / Staging (`homol` → `https://staging.presenca.borysta.com`):** `.github/workflows/ci.yml` (`deploy-staging`) syncs static assets via OIDC to private bucket `presenca-site-staging-351495784017` (served directly by CloudFront `E1GAPGNQ6UKBMG` via Origin Access Control with HTTP 206 Range support for Safari hero MP4 videos) and invalidates CloudFront cache. The Landing Page at `/` is public; `/app/*` prompts Basic Auth.
-- **Production (`main` → `https://presenca.borysta.com`):** Prepared in dormant mode (`deploy-production`) until production activation.
+- **Production (`main` → `https://presenca.borysta.com`):** `.github/workflows/ci.yml` (`deploy-production`) syncs static assets via OIDC to private bucket `presenca-site-prod-351495784017` and invalidates the Production CloudFront distribution (`presenca.borysta.com`).
 
 ## Rules the page follows
 
@@ -51,8 +51,7 @@ Infrastructure is managed via Terraform in `infra/terraform/` (`environments/dev
 - Every name, time, clinic and figure on the page comes from the click dummy's demo clinic and is marked "Dados fictícios". No customer names, no testimonials: the one message shown is an example of the demo clinic and says so; the segments stand as words where other pages show customer logos.
 - "WhatsApp" is not named until Meta's approval; the page says "mensagens".
 
-## Before launch
+## Pending cleanups
 
-- Replace the notice on the two legal pages with the reviewed texts, then drop their `noindex` and add them to `sitemap.xml`.
-- Replace the app address (see above) once production exists.
+- Remove the temporary draft notice on `termos-de-uso.html` and the time-boxed `LGPD-01` exception in `tools/check-prod-readiness.mjs` once legal review of Terms/DPA/Order 3.0 closes (updating hashes if any clause changes).
 - No longer used, kept until their removal is approved: `assets/img/marca-*.jpg` (six pictures of the first version), `assets/img/medica-*.webp` (the former hero portrait), `assets/img/rede.svg` with `tools/rede.py`, and since round 3 `assets/img/faixa.jpg`, `recepcao.jpg`, `mundo-*.jpg` (five) and `assets/img/app/passo-*.webp` (three).

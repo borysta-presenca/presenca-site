@@ -4,7 +4,15 @@ import { mkdtempSync, mkdirSync, cpSync, writeFileSync, rmSync, readFileSync } f
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluateSiteReadiness } from './check-prod-readiness.mjs';
+import {
+  evaluateSiteReadiness,
+  TERMS_DRAFT_EXCEPTION_UNTIL,
+  TERMS_DRAFT_NOTICE_TEXT,
+} from './check-prod-readiness.mjs';
+
+const WITHIN_DRAFT_WINDOW = new Date('2026-12-10T12:00:00Z');
+const ON_DRAFT_DEADLINE = new Date(`${TERMS_DRAFT_EXCEPTION_UNTIL}T23:59:59Z`);
+const AFTER_DRAFT_DEADLINE = new Date('2026-12-15T00:00:00Z');
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -31,14 +39,23 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
   }
 }
 
-test('passes on develop with V3.0 legal pages published (no LGPD-01 warnings) when corporate data, CSP, and /app/ paths are valid', () => {
+test('passes on develop with V3.0 legal pages published (only temporary approved Terms draft warning) when corporate data, CSP, and /app/ paths are valid', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-dev-'));
   try {
     copyFixtureSite(tmp, 'dev.presenca.borysta.com');
-    const res = evaluateSiteReadiness({ rootDir: tmp, baseRef: 'develop', refName: 'feature/test', enforceProd: false });
+    const res = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'develop',
+      refName: 'feature/test',
+      enforceProd: false,
+      now: WITHIN_DRAFT_WINDOW,
+    });
     assert.equal(res.ok, true, `Expected develop gate to pass, got errors: ${res.errors.join('; ')}`);
     assert.equal(res.isMainTarget, false);
-    assert.equal(res.warnings.filter((w) => w.includes('[LGPD-01]')).length, 0);
+    const lgpd01Warnings = res.warnings.filter((w) => w.includes('[LGPD-01]'));
+    assert.equal(lgpd01Warnings.length, 1);
+    assert.ok(lgpd01Warnings[0].includes('termos-de-uso.html carries temporary approved draft notice'));
+    assert.equal(res.warnings.filter((w) => w.includes('politica-de-privacidade.html')).length, 0);
     assert.ok(res.warnings.some((w) => w.includes('[PROD-URL] index.html')));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
@@ -68,7 +85,13 @@ test('allows main target once URLs are prod (zero LGPD-01/02 errors), and hard-b
   const stagingTmp = mkdtempSync(join(tmpdir(), 'presenca-site-staging-blocked-'));
   try {
     copyFixtureSite(stagingTmp, 'staging.presenca.borysta.com');
-    const stagingMainRes = evaluateSiteReadiness({ rootDir: stagingTmp, baseRef: 'main', refName: 'homol', enforceProd: false });
+    const stagingMainRes = evaluateSiteReadiness({
+      rootDir: stagingTmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: false,
+      now: WITHIN_DRAFT_WINDOW,
+    });
     assert.equal(stagingMainRes.ok, false);
     assert.equal(stagingMainRes.isMainTarget, true);
     assert.equal(stagingMainRes.errors.filter((e) => e.includes('[LGPD-01]') || e.includes('[LGPD-02]')).length, 0);
@@ -80,7 +103,13 @@ test('allows main target once URLs are prod (zero LGPD-01/02 errors), and hard-b
   const cleanProdTmp = mkdtempSync(join(tmpdir(), 'presenca-site-prod-clean-'));
   try {
     copyFixtureSite(cleanProdTmp, 'presenca.borysta.com');
-    const cleanProd = evaluateSiteReadiness({ rootDir: cleanProdTmp, baseRef: 'main', refName: 'homol', enforceProd: true });
+    const cleanProd = evaluateSiteReadiness({
+      rootDir: cleanProdTmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: WITHIN_DRAFT_WINDOW,
+    });
     assert.equal(cleanProd.ok, true, `Expected clean prod target to pass, got: ${cleanProd.errors.join('; ')}`);
   } finally {
     rmSync(cleanProdTmp, { recursive: true, force: true });
@@ -164,18 +193,34 @@ test('validates JSON-LD in index.html, CSP init.js hash bridge, and referral san
   assert.ok(indexHtml.includes('src="assets/img/app/recall.webp" width="1600" height="1000"'), 'Recall screenshot must declare 1600x1000');
   const siteCss = readFileSync(join(repoRoot, 'assets/site.css'), 'utf8');
   assert.match(siteCss, /\.figs__note\s*\{[^}]*font-size:\s*14px;/, '.figs__note must respect 14px minimum font-size');
+  assert.match(
+    siteCss,
+    /\.legal__meta code,\s*\.legal__lead code\s*\{[^}]*word-break:\s*break-all;/,
+    'legal hash <code> elements must wrap on narrow mobile viewports',
+  );
 });
 
 test('enforces Legal V3.0 content (Privacy Policy 3.0 + Terms/DPA/Order 3.0), clean legal headers (no sales@), and distinct per-document SHA-256 hashes', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-legal-v3-'));
   try {
     copyFixtureSite(tmp, 'presenca.borysta.com');
-    const clean = evaluateSiteReadiness({ rootDir: tmp, baseRef: 'main', refName: 'homol', enforceProd: true });
+    const clean = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: WITHIN_DRAFT_WINDOW,
+    });
     assert.equal(clean.ok, true, `Expected clean prod legal V3 to pass, got: ${clean.errors.join('; ')}`);
 
     const termsContent = readFileSync(join(tmp, 'termos-de-uso.html'), 'utf8');
+    assert.ok(termsContent.includes(TERMS_DRAFT_NOTICE_TEXT));
+    assert.ok(termsContent.includes('<h2>Anexo I: Contrato de Tratamento de Dados Pessoais (DPA)</h2>'));
     assert.ok(termsContent.includes('eef2ec0c36d44207e8073281a603a06f71e7ac323e7d8640a3de9e672576bdbe'));
     assert.ok(termsContent.includes('9f3951fb183a404d8c4611508158a8f7225f45c2393463dd626078502a7dbba3'));
+    assert.ok(!/noindex/i.test(termsContent), 'termos-de-uso.html must keep noindex off');
+    const privacyContent = readFileSync(join(tmp, 'politica-de-privacidade.html'), 'utf8');
+    assert.ok(!privacyContent.includes('—'), 'politica-de-privacidade.html must not contain em dashes');
 
     // Adding sales@ to a legal page must fail
     const withSales = readFileSync(join(tmp, 'politica-de-privacidade.html'), 'utf8').replace(
@@ -183,11 +228,16 @@ test('enforces Legal V3.0 content (Privacy Policy 3.0 + Terms/DPA/Order 3.0), cl
       'support@borysta.com</a> · sales@borysta.com',
     );
     writeFileSync(join(tmp, 'politica-de-privacidade.html'), withSales, 'utf8');
-    const salesBlocked = evaluateSiteReadiness({ rootDir: tmp, baseRef: 'develop', refName: 'feature/test' });
+    const salesBlocked = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'develop',
+      refName: 'feature/test',
+      now: WITHIN_DRAFT_WINDOW,
+    });
     assert.equal(salesBlocked.ok, false);
     assert.ok(salesBlocked.errors.some((e) => e.includes('sales@borysta.com')));
 
-    // Sharing identical SHA-256 between Termos and Política must fail
+    // Sharing identical SHA-256 between Termos and Política must fail (LGPD-03 must stay active during Terms draft window)
     copyFixtureSite(tmp, 'presenca.borysta.com');
     const sameHash = 'a'.repeat(64);
     writeFileSync(
@@ -200,9 +250,125 @@ test('enforces Legal V3.0 content (Privacy Policy 3.0 + Terms/DPA/Order 3.0), cl
       readFileSync(join(tmp, 'termos-de-uso.html'), 'utf8').replace(/<code>[0-9a-f]{64}<\/code>/i, `<code>${sameHash}</code>`),
       'utf8',
     );
-    const dupHashBlocked = evaluateSiteReadiness({ rootDir: tmp, baseRef: 'develop', refName: 'feature/test' });
+    const dupHashBlocked = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'develop',
+      refName: 'feature/test',
+      now: WITHIN_DRAFT_WINDOW,
+    });
     assert.equal(dupHashBlocked.ok, false);
     assert.ok(dupHashBlocked.errors.some((e) => e.includes('distinct per-document SHA-256')));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('enforces LGPD-02 payment methods (Pix Automático + boleto bancário) across index, duvidas, llms.txt, and llms-full.txt', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-pix-auto-'));
+  try {
+    copyFixtureSite(tmp, 'dev.presenca.borysta.com');
+    const withoutPixAuto = readFileSync(join(tmp, 'index.html'), 'utf8').replace('Pix Automático, ', '');
+    writeFileSync(join(tmp, 'index.html'), withoutPixAuto, 'utf8');
+    const missingPixAuto = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'develop',
+      refName: 'feature/test',
+      now: WITHIN_DRAFT_WINDOW,
+    });
+    assert.equal(missingPixAuto.ok, false);
+    assert.ok(missingPixAuto.errors.some((e) => e.includes('[LGPD-02] index.html') && e.includes('Pix Automático')));
+
+    copyFixtureSite(tmp, 'dev.presenca.borysta.com');
+    const withoutBoleto = readFileSync(join(tmp, 'duvidas.html'), 'utf8').replace('boleto bancário', 'transferência');
+    writeFileSync(join(tmp, 'duvidas.html'), withoutBoleto, 'utf8');
+    const missingBoleto = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'develop',
+      refName: 'feature/test',
+      now: WITHIN_DRAFT_WINDOW,
+    });
+    assert.equal(missingBoleto.ok, false);
+    assert.ok(missingBoleto.errors.some((e) => e.includes('[LGPD-02] duvidas.html') && e.includes('boleto bancário')));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('W3 LGPD-01 exception allows exact draft notice ONLY on termos-de-uso.html until deadline, blocks after deadline, and always blocks politica-de-privacidade.html or noindex', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-w3-gate-'));
+  try {
+    // 1. On deadline day (inclusive): termos-de-uso.html passes main with warning
+    copyFixtureSite(tmp, 'presenca.borysta.com');
+    const onDeadline = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: ON_DRAFT_DEADLINE,
+    });
+    assert.equal(onDeadline.ok, true, `Expected main gate to pass on deadline day, got: ${onDeadline.errors.join('; ')}`);
+    assert.ok(onDeadline.warnings.some((w) => w.includes('temporary approved draft notice')));
+
+    // 2. After deadline: termos-de-uso.html is hard-blocked on main
+    const afterDeadline = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: AFTER_DRAFT_DEADLINE,
+    });
+    assert.equal(afterDeadline.ok, false);
+    assert.ok(afterDeadline.errors.some((e) => e.includes('[LGPD-01] termos-de-uso.html') && e.includes('expired')));
+
+    // 3. politica-de-privacidade.html with the exact same notice is ALWAYS blocked on main, even within window
+    copyFixtureSite(tmp, 'presenca.borysta.com');
+    const privacyWithNotice = readFileSync(join(tmp, 'politica-de-privacidade.html'), 'utf8').replace(
+      '<h1>Política de Privacidade</h1>',
+      `<p class="legal__lead">${TERMS_DRAFT_NOTICE_TEXT}</p>\n<h1>Política de Privacidade</h1>`,
+    );
+    writeFileSync(join(tmp, 'politica-de-privacidade.html'), privacyWithNotice, 'utf8');
+    const privacyBlocked = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: WITHIN_DRAFT_WINDOW,
+    });
+    assert.equal(privacyBlocked.ok, false);
+    assert.ok(privacyBlocked.errors.some((e) => e.includes('[LGPD-01] politica-de-privacidade.html')));
+
+    // 4. termos-de-uso.html with noindex or an additional unauthorized draft marker is ALWAYS blocked on main
+    copyFixtureSite(tmp, 'presenca.borysta.com');
+    const termsWithNoIndex = readFileSync(join(tmp, 'termos-de-uso.html'), 'utf8').replace(
+      '<meta name="viewport"',
+      '<meta name="robots" content="noindex">\n<meta name="viewport"',
+    );
+    writeFileSync(join(tmp, 'termos-de-uso.html'), termsWithNoIndex, 'utf8');
+    const noIndexBlocked = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: WITHIN_DRAFT_WINDOW,
+    });
+    assert.equal(noIndexBlocked.ok, false);
+    assert.ok(noIndexBlocked.errors.some((e) => e.includes('[LGPD-01] termos-de-uso.html')));
+
+    copyFixtureSite(tmp, 'presenca.borysta.com');
+    const termsWithExtraPlaceholder = readFileSync(join(tmp, 'termos-de-uso.html'), 'utf8').replace(
+      '<h2>Termos de Uso (Versão 3.0)</h2>',
+      '<h2>Termos de Uso (Versão 3.0) — Texto em revisão jurídica</h2>',
+    );
+    writeFileSync(join(tmp, 'termos-de-uso.html'), termsWithExtraPlaceholder, 'utf8');
+    const extraPlaceholderBlocked = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: WITHIN_DRAFT_WINDOW,
+    });
+    assert.equal(extraPlaceholderBlocked.ok, false);
+    assert.ok(extraPlaceholderBlocked.errors.some((e) => e.includes('[LGPD-01] termos-de-uso.html')));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
