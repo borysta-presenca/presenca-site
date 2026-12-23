@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presença, smart scheduling with an AI assistant</title>
+<meta name="description" content="Presença is your clinic's smart schedule with an AI assistant: it talks to patients, sends reminders, reschedules and fills open slots.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://presenca.borysta.com/en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://presenca.borysta.com/">
+<link rel="alternate" hreflang="en" href="https://presenca.borysta.com/en.html">
+<link rel="alternate" hreflang="es" href="https://presenca.borysta.com/es.html">
+<link rel="alternate" hreflang="x-default" href="https://presenca.borysta.com/">
+<link rel="alternate" type="text/plain" href="https://presenca.borysta.com/llms.txt" title="LLM Service Catalog Index">
+<link rel="alternate" type="text/plain" href="https://presenca.borysta.com/llms-full.txt" title="LLM Complete Service Catalog">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Figtree-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=20261223">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://presenca.borysta.com/#organization",
+      "name": "Borysta AI Agency Ltda.",
+      "brand": "Presença",
+      "taxID": "61.487.538/0001-67",
+      "url": "https://presenca.borysta.com",
+      "email": "sales@borysta.com",
+      "sameAs": ["https://borysta.com", "https://www.instagram.com/borysta.ia"],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "sales@borysta.com",
+          "availableLanguage": ["Portuguese", "English"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "data protection officer",
+          "email": "support@borysta.com",
+          "availableLanguage": ["Portuguese", "English"]
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Eusébio de Queiroz, nº 1450, Sala 20 Altos, Tamatanduba",
+        "addressLocality": "Eusébio",
+        "addressRegion": "CE",
+        "postalCode": "61768-680",
+        "addressCountry": "BR"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://presenca.borysta.com/#software",
+      "name": "Presença",
+      "applicationCategory": "BusinessApplication, HealthApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "inLanguage": ["pt-BR", "en", "es"],
+      "description": "A Presença é uma agenda inteligente com assistente de IA: lembretes, confirmações, lista de espera e um assistente que conduz as conversas de agenda por mensagens. Desenvolvida e operada pela Borysta.",
+      "url": "https://presenca.borysta.com",
+      "provider": { "@id": "https://presenca.borysta.com/#organization" },
+      "featureList": [
+        "Agenda multi-profissional e multi-sala",
+        "Lembretes e confirmação ativa de consultas na véspera (D-1)",
+        "Lista de espera inteligente para preenchimento automático de horários vagos",
+        "Plano de realocação de agenda em caso de falta do profissional com preservação de continuidade de tratamento",
+        "Assistente de IA de recepção com conformidade CFM/CFO, ANVISA RDC 657/2022 e LGPD",
+        "Recall de retornos periódicos e envio de nota fiscal (NFS-e em PDF) ao paciente"
+      ]
+    }
+  ]
+}
+</script>
+<script src="assets/init.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#inicio" aria-label="Presença by Borysta, home">
+      <img class="brand__b" src="assets/logo/borysta.png" width="720" height="254" alt="">
+      <span class="brand__sep" aria-hidden="true"></span>
+      <img class="brand__p" src="assets/logo/presenca.svg" width="1376" height="446" alt="">
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#como-funciona">How it works</a>
+      <a href="#plataforma">Platform</a>
+      <a href="#para-quem">Who it's for</a>
+      <a href="#duvidas">FAQ</a>
+    </nav>
+    <div class="nav__act">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português" data-lang>PT</a>
+        <a href="en.html" lang="en" hreflang="en" aria-label="English" aria-current="page" data-lang>EN</a>
+        <a href="es.html" lang="es" hreflang="es" aria-label="Español" data-lang>ES</a>
+      </div>
+      <a class="nav__login" href="https://presenca.borysta.com/app/#/login">Log in</a>
+      <a class="btn btn--navy" href="#acesso">Request access</a>
+      <details class="menu" data-menu>
+        <summary aria-label="Menu"><span class="menu__bars" aria-hidden="true"><i></i><i></i></span></summary>
+        <nav class="menu__panel" aria-label="Menu">
+          <a href="#como-funciona">How it works</a>
+          <a href="#plataforma">Platform</a>
+          <a href="#para-quem">Who it's for</a>
+          <a href="#duvidas">FAQ</a>
+          <a href="https://presenca.borysta.com/app/#/login">Log in</a>
+          <div class="lang lang--menu" role="group" aria-label="Language">
+            <a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português" data-lang>PT</a>
+            <a href="en.html" lang="en" hreflang="en" aria-label="English" aria-current="page" data-lang>EN</a>
+            <a href="es.html" lang="es" hreflang="es" aria-label="Español" data-lang>ES</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio" aria-labelledby="hero-t">
+    <div class="wrap hero__top">
+      <h1 id="hero-t" class="rise">We take care of your schedule.</h1>
+      <p class="hero__lead rise rise--2">More than a schedule, Presença is the partner that makes your clinic more efficient, so you can focus on what really matters: your patients.</p>
+
+      <form class="signup rise rise--3" action="https://presenca.borysta.com/app/#/cadastro" data-app="cadastro" data-signup>
+        <label class="sr" for="email">Clinic email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="Clinic email">
+        <button class="btn btn--green" type="submit">Request access</button>
+      </form>
+      <p class="hero__login rise rise--3">Already have access? <a href="https://presenca.borysta.com/app/#/login">Log in</a></p>
+
+      <ul class="assure rise rise--4" role="list">
+        <li>7-day trial</li>
+        <li>Setup assisted by our team</li>
+        <li>Your team takes over the conversation whenever it wants</li>
+      </ul>
+    </div>
+
+    <div class="wrap wrap--wide">
+      <div class="stage rise rise--5" data-stage>
+        <div class="stage__text">
+          <p class="stage__scene">At 22:14, with the front desk closed, Presença reschedules the appointment by message.</p>
+          <p class="stage__note">The assistant introduces itself as the clinic's virtual assistant and offers the open slots in the schedule. In the morning, the front desk finds the change already recorded.</p>
+        </div>
+
+        <div class="stage__cal">
+          <p class="chip" data-chip><span class="chip__dot" aria-hidden="true"></span>Schedule updated at 22:15</p>
+          <a href="assets/img/tela/en/agenda-semana-2200.webp" data-zoom>
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/img/tela/en/agenda-semana-recorte.webp" width="1100" height="659">
+            <img src="assets/img/tela/en/agenda-semana-2200.webp" width="2200" height="1375" alt="Weekly calendar in Presença, with three practitioners, the confirmed appointments and the waitlist in action" fetchpriority="high">
+          </picture>
+          </a>
+        </div>
+
+        <div class="phone" data-ui>
+          <div class="phone__screen">
+            <div class="phone__bar"><span data-clock>22:14</span><span class="phone__sig" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="phone__head">
+              <span class="phone__avatar" aria-hidden="true">CS</span>
+              <p><strong>Clínica Sorriso Aldeota</strong><span>virtual assistant</span></p>
+            </div>
+            <ul class="chat" role="list" data-chat aria-label="Conversation between a patient and the virtual assistant">
+              <li class="msg msg--me" data-wait="900"><p>Hi! I need to reschedule my Thursday appointment.</p><span class="msg__t">22:14</span></li>
+              <li class="msg msg--bot" data-wait="1500"><p>Hello! I'm the clinic's virtual assistant and I can reschedule it for you. These times are open with your dentist: Friday at 09:30 or Monday at 14:00.</p><span class="msg__t">22:14</span></li>
+              <li class="msg msg--me" data-wait="1700"><p>Friday at 09:30, please.</p><span class="msg__t">22:15</span></li>
+              <li class="msg msg--bot" data-wait="1400" data-done><p>Done, your appointment is now on Friday at 09:30. You'll get a reminder the day before.</p><span class="msg__t">22:15</span></li>
+              <li class="msg msg--bot msg--typing" data-typing hidden aria-hidden="true"><p><i></i><i></i><i></i></p></li>
+            </ul>
+            <div class="phone__input" aria-hidden="true"><span>Message</span><svg class="ico-send" viewBox="0 0 24 24"><path d="M4 12l15-7-5 15-3-6z"/></svg></div>
+          </div>
+        </div>
+
+        <button class="replay" type="button" data-replay hidden>Replay the conversation</button>
+      </div>
+      <p class="stage__cap cap--touch">Tap the screen to enlarge.</p>
+    </div>
+  </section>
+
+  <!-- 19:30, without and with Presença -->
+  <section class="sec" id="como-funciona" aria-labelledby="cmp-t">
+    <div class="wrap">
+      <div class="sec__head sec__head--center">
+        <h2 id="cmp-t" data-reveal>It's 19:30 at your front desk.</h2>
+        <p class="sec__lead" data-reveal style="--i:1">Drag to see the same end of day, without and with Presença.</p>
+        <div class="seg" role="group" aria-label="Choose the situation" data-cmp-btns data-reveal style="--i:2">
+          <button type="button" data-cmp-to="0" aria-pressed="true">Without Presença</button>
+          <button type="button" data-cmp-to="100" aria-pressed="false">With Presença</button>
+        </div>
+      </div>
+
+      <div class="cmp" data-cmp data-ui data-reveal style="--i:3">
+        <div class="cmp__layer cmp__layer--sem">
+          <div class="cmp__top">
+            <p class="cmp__clock">19:30</p>
+            <p class="cmp__state"><strong>Without Presença</strong><span><i aria-hidden="true"></i>Three tasks still open</span></p>
+          </div>
+          <div class="cmp__row"><h3>Confirmation</h3><p>The front desk is still calling to confirm tomorrow's appointments, and not every patient picks up.</p></div>
+          <div class="cmp__row"><h3>Cancellation</h3><p>A patient cancelled at the last minute. Someone still has to search the schedule for who could come and call them one by one.</p></div>
+          <div class="cmp__row"><h3>Practitioner out</h3><p>A practitioner is out tomorrow. Each of their patients has to be rescheduled by phone.</p></div>
+        </div>
+        <div class="cmp__layer cmp__layer--com">
+          <div class="cmp__top">
+            <p class="cmp__clock">19:30</p>
+            <p class="cmp__state"><strong>With Presença</strong><span><i aria-hidden="true"></i>Three tasks done</span></p>
+          </div>
+          <div class="cmp__row"><h3>Confirmation</h3><p>Tomorrow's reminder went out at 16:00. The patient confirms with one tap and the schedule updates itself.</p></div>
+          <div class="cmp__row"><h3>Cancellation</h3><p>The patient cancelled and the waitlist received the offer. Whoever accepts gets the slot.</p></div>
+          <div class="cmp__row"><h3>Practitioner out</h3><p>One plan reassigns the affected appointments. The front desk reviews and approves.</p></div>
+        </div>
+        <span class="cmp__handle" aria-hidden="true"><i></i></span>
+        <input class="cmp__range" type="range" min="0" max="100" step="1" value="0" aria-label="Compare the front desk at 19:30, from without Presença to with Presença" data-cmp-range>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recepção, Profissional, Gestão -->
+  <section class="sec sec--navy" id="equipe" aria-labelledby="roles-t">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="roles-t" data-reveal>Everyone in the clinic sees what they need.</h2>
+        <div class="seg seg--navy" role="tablist" aria-label="Who uses Presença" data-tabs data-reveal style="--i:1">
+          <button type="button" role="tab" id="tab-recepcao" aria-controls="painel-recepcao" aria-selected="true">Front desk</button>
+          <button type="button" role="tab" id="tab-profissional" aria-controls="painel-profissional" aria-selected="false" tabindex="-1">Practitioner</button>
+          <button type="button" role="tab" id="tab-gestao" aria-controls="painel-gestao" aria-selected="false" tabindex="-1">Management</button>
+        </div>
+      </div>
+
+      <div class="roles" data-reveal style="--i:2">
+        <article class="role is-on" id="painel-recepcao" role="tabpanel" aria-labelledby="tab-recepcao" data-panel>
+          <div class="role__text">
+            <h3>The day starts with everything in view.</h3>
+            <p>The front desk opens Presença and sees what needs a person right now: conversations waiting, unconfirmed appointments and the reminders that go out at 16:00.</p>
+          </div>
+          <figure class="frame" data-ui><a href="assets/img/tela/en/hoje-recepcao.webp" data-zoom><img src="assets/img/tela/en/hoje-recepcao.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Today screen of the front desk in Presença, with the tasks that need a person, the next confirmed appointments and the day's numbers"></a></figure>
+        </article>
+
+        <article class="role" id="painel-profissional" role="tabpanel" aria-labelledby="tab-profissional" data-panel>
+          <div class="role__text">
+            <h3>Each practitioner's day, on their phone.</h3>
+            <p>Each practitioner opens their own day right in the phone's browser and sees who has already confirmed.</p>
+          </div>
+          <figure class="frame frame--phone" data-ui><a href="assets/img/tela/en/meu-dia-celular.webp" data-zoom><img src="assets/img/tela/en/meu-dia-celular.webp" width="780" height="1688" loading="lazy" decoding="async" alt="My day screen on a phone, with a dentist's appointments for the day and each patient's confirmation"></a></figure>
+        </article>
+
+        <article class="role" id="painel-gestao" role="tabpanel" aria-labelledby="tab-gestao" data-panel>
+          <div class="role__text">
+            <h3>Management tracks the recovered revenue.</h3>
+            <p>In the reports, you see transparently the recovered revenue, the slots refilled from the waitlist and each practitioner's results.</p>
+          </div>
+          <figure class="frame" data-ui><a href="assets/img/tela/en/relatorios.webp" data-zoom><img src="assets/img/tela/en/relatorios.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Reports screen for management, with the month's recovered revenue, the slots refilled from the waitlist and revenue per practitioner"></a></figure>
+        </article>
+      </div>
+      <p class="cap cap--navy cap--touch">Tap the screen to enlarge.</p>
+    </div>
+  </section>
+
+  <!-- Four features, with the screens of the platform -->
+  <section class="sec" id="plataforma" aria-labelledby="feat-t">
+    <div class="wrap wrap--wide">
+      <h2 id="feat-t" class="feats__title" data-reveal>See Presença from the inside.</h2>
+      <div class="feats" data-feats>
+        <div class="feats__list">
+          <article class="feat is-on" data-feat>
+            <div class="feat__text">
+              <h3>Practitioner out? One single plan.</h3>
+              <p>Presença prepares a proposal for each affected appointment and handles the communication with patients. The front desk reviews and decides: accept, change or call.</p>
+            </div>
+            <figure class="frame feat__fig" data-ui><a href="assets/img/tela/en/remanejamento.webp" data-zoom><img src="assets/img/tela/en/remanejamento.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Redistribution screen: plan for the appointments of an absent practitioner, with a proposal for each patient and the buttons accept, change and call"></a></figure>
+          </article>
+          <article class="feat" data-feat>
+            <div class="feat__text">
+              <h3>Cancelled? The schedule already knows.</h3>
+              <p>The slot is free and the waitlist receives the offer, one patient at a time. Whoever accepts gets the slot, without a single call.</p>
+            </div>
+            <figure class="frame feat__fig" data-ui><a href="assets/img/tela/en/lista-de-espera.webp" data-zoom><img src="assets/img/tela/en/lista-de-espera.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Weekly calendar with the waitlist in action: the offers sent, the replies and a slot confirmed by a patient"></a></figure>
+          </article>
+          <article class="feat" data-feat>
+            <div class="feat__text">
+              <h3>The assistant talks. The front desk follows along.</h3>
+              <p>Every conversation is recorded, with messages in Portuguese and in other languages. The team takes over the conversation whenever it wants and undoes any action with one click.</p>
+            </div>
+            <figure class="frame feat__fig" data-ui><a href="assets/img/tela/en/caixa-de-entrada.webp" data-zoom><img src="assets/img/tela/en/caixa-de-entrada.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Inbox with the conversation in which the virtual assistant reschedules a patient's appointment and the button for the team to take over"></a></figure>
+          </article>
+          <article class="feat" data-feat>
+            <div class="feat__text">
+              <h3>Those who need to come back, come back.</h3>
+              <p>Recall finds the patients who are past the follow-up interval for a procedure, such as a cleaning, and sends the notice with open slots. The clinic sets the interval for each procedure.</p>
+              <p class="feat__note">Included in Pro, an add-on in Basic and Advanced.</p>
+            </div>
+            <figure class="frame feat__fig" data-ui><a href="assets/img/tela/en/recall.webp" data-zoom><img src="assets/img/tela/en/recall.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Recall screen with today's recall notices, the slots offered to each patient and the message preview"></a></figure>
+          </article>
+        </div>
+        <div class="feats__stage" aria-hidden="true">
+          <div class="frame feats__frame" data-ui>
+            <img class="is-on" src="assets/img/tela/en/remanejamento.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/img/tela/en/lista-de-espera.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/img/tela/en/caixa-de-entrada.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="">
+            <img src="assets/img/tela/en/recall.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="feats__dots"><i class="is-on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="cap cap--touch">Tap the screen to enlarge.</p>
+      <ul class="facts" role="list">
+        <li data-reveal style="--i:0"><h3>AI-managed</h3><p>The assistant introduces itself as the clinic's virtual assistant and handles the scheduling conversations.</p></li>
+        <li data-reveal style="--i:1"><h3>Easy to set up</h3><p>Team, rooms and appointment types.</p></li>
+        <li data-reveal style="--i:2"><h3>Multilingual</h3><p>Messages in Portuguese and in other languages.</p></li>
+        <li data-reveal style="--i:3"><article class="nutzen__pay"><h3>Payment methods</h3><p>Pix Automático, Pix and boleto bancário (bank slip).</p></article></li>
+      </ul>
+      <p class="feats__cta" data-reveal><a class="btn btn--navy" href="#acesso">Request access</a></p>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="sec sec--navy" id="para-quem" aria-labelledby="who-t">
+    <div class="wrap">
+      <div class="who">
+        <h2 id="who-t" data-reveal>For every business built on appointments.</h2>
+        <div class="who__text">
+          <p class="sec__lead" data-reveal style="--i:1">Made for any business that runs on booked appointments. Presença introduces itself as your clinic's virtual assistant and follows the rules you set.</p>
+          <ul class="who__list" role="list" data-reveal style="--i:2">
+            <li>Dentists</li>
+            <li>Clinics and practices</li>
+            <li>Physiotherapy</li>
+            <li>Caregivers and home care</li>
+            <li>Veterinarians</li>
+            <li>Salons and barbershops</li>
+          </ul>
+          <p data-reveal style="--i:3"><a class="btn btn--white" href="mailto:sales@borysta.com">Talk to us</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap wrap--wide">
+      <ul class="strip" role="list">
+        <li data-reveal style="--i:0"><img src="assets/img/foto/dentista.webp" width="720" height="900" loading="lazy" decoding="async" alt="Dentist in mask and gloves treats a patient in the practice"></li>
+        <li data-reveal style="--i:1"><img src="assets/img/foto/clinica.webp" width="720" height="900" loading="lazy" decoding="async" alt="Smiling doctor with a stethoscope talks with a patient"></li>
+        <li data-reveal style="--i:2"><img src="assets/img/foto/cuidadores.webp" width="720" height="900" loading="lazy" decoding="async" alt="Caregiver measures an elderly man's blood pressure at home"></li>
+        <li data-reveal style="--i:3"><img src="assets/img/foto/veterinario.webp" width="720" height="900" loading="lazy" decoding="async" alt="Veterinarian examines a small dog at the clinic"></li>
+        <li data-reveal style="--i:4"><img src="assets/img/foto/salao.webp" width="720" height="900" loading="lazy" decoding="async" alt="Barber finishes a client's haircut in the shop"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="sec" id="duvidas" aria-labelledby="faq-t">
+    <div class="wrap faq">
+      <div class="faq__head">
+        <h2 id="faq-t" data-reveal>Frequently asked questions</h2>
+        <p class="faq__more" data-reveal style="--i:1"><a href="duvidas.html">See all questions (in Portuguese)</a></p>
+      </div>
+      <div class="faq__list">
+        <details data-reveal style="--i:0">
+          <summary>Does Presença replace the system I use today?</summary>
+          <p>Presença is your clinic's schedule, with messages and an assistant. Integrations with other systems come later, when your clinic needs them.</p>
+        </details>
+        <details data-reveal style="--i:1">
+          <summary>How do patients receive the messages?</summary>
+          <p>On their phone. The day before, each patient receives the reminder for their appointment and replies with one tap: confirm, reschedule or cancel.</p>
+        </details>
+        <details data-reveal style="--i:2">
+          <summary>Does the assistant reply when the front desk is closed?</summary>
+          <p>Yes. The assistant replies to scheduling messages at night as well, and the front desk finds everything recorded in the morning.</p>
+        </details>
+        <details data-reveal style="--i:3">
+          <summary>Does the assistant talk about prices or health?</summary>
+          <p>The assistant takes care of the schedule. Questions about prices and clinical questions go to your team.</p>
+        </details>
+        <details data-reveal style="--i:4">
+          <summary>What if a practitioner is out?</summary>
+          <p>One plan reassigns all affected appointments. The front desk reviews and decides: accept, change or call.</p>
+        </details>
+        <details data-reveal style="--i:5">
+          <summary>How do I get started?</summary>
+          <p>Request access for your clinic on this site or at <a href="mailto:sales@borysta.com">sales@borysta.com</a>. Our team guides the initial setup of your account, schedule, team and rooms with you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing with the access form -->
+  <section class="closing" id="acesso" aria-labelledby="close-t">
+    <div class="wrap wrap--wide">
+      <div class="close">
+        <figure class="close__photo" data-reveal><img src="assets/img/foto/recepcao-manha.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Receptionist works on a laptop at the counter of a clinic lit by the morning sun"></figure>
+        <div class="close__text">
+          <h2 id="close-t" data-reveal>Request access for your clinic.</h2>
+          <p class="sec__lead" data-reveal style="--i:1">Our team assists the initial setup, and you try Presença for 7 days.</p>
+          <form class="signup signup--close" action="https://presenca.borysta.com/app/#/cadastro" data-app="cadastro" data-signup data-reveal style="--i:2">
+            <label class="sr" for="email2">Clinic email</label>
+            <input id="email2" name="email" type="email" autocomplete="email" placeholder="Clinic email">
+            <button class="btn btn--green" type="submit">Request access</button>
+          </form>
+          <p class="hero__login hero__login--navy" data-reveal style="--i:3">Already have access? <a href="https://presenca.borysta.com/app/#/login">Log in</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__line" data-reveal>German and Brazilian quality, made in Fortaleza.</p>
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="assets/logo/presenca-branco.svg" width="1376" height="446" loading="lazy" alt="Presença by Borysta">
+        <p>Presença is smart scheduling with an AI assistant, developed and operated by Borysta AI Agency.</p>
+      </div>
+      <nav aria-labelledby="foot-contato">
+        <h3 id="foot-contato">Contact</h3>
+        <ul role="list">
+          <li><a href="mailto:sales@borysta.com">sales@borysta.com</a></li>
+          <li><a href="mailto:support@borysta.com">support@borysta.com</a></li>
+          <li><a href="https://www.instagram.com/borysta.ia/">Instagram @borysta.ia</a></li>
+          <li><a href="https://borysta.com">borysta.com</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-presenca">
+        <h3 id="foot-presenca">Presença</h3>
+        <ul role="list">
+          <li><a href="#como-funciona">How it works</a></li>
+          <li><a href="#plataforma">Platform</a></li>
+          <li><a href="#para-quem">Who it's for</a></li>
+          <li><a href="#duvidas">FAQ</a></li>
+          <li><a href="https://presenca.borysta.com/app/#/login">Log in</a></li>
+          <li><a href="#acesso">Request access</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-transp">
+        <h3 id="foot-transp">Transparency</h3>
+        <ul role="list">
+          <li><a href="politica-de-privacidade.html">Privacy Policy (in Portuguese)</a></li>
+          <li><a href="termos-de-uso.html">Terms of Use (in Portuguese)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 Borysta AI Agency Ltda. · CNPJ 61.487.538/0001-67 · Av. Eusébio de Queiroz, nº 1450, Sala 20 Altos, Tamatanduba, Eusébio/CE, CEP 61.768-680</p>
+      <div class="lang lang--foot" role="group" aria-label="Language">
+        <a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português" data-lang>PT</a>
+        <a href="en.html" lang="en" hreflang="en" aria-label="English" aria-current="page" data-lang>EN</a>
+        <a href="es.html" lang="es" hreflang="es" aria-label="Español" data-lang>ES</a>
+      </div>
+      <p><a href="#inicio">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="zoom" aria-label="Enlarged screen" data-zoom-dialog>
+  <form method="dialog" class="zoom__bar">
+    <button class="btn btn--white" type="submit">Close</button>
+  </form>
+  <div class="zoom__scroll"><img alt="" data-zoom-img></div>
+</dialog>
+
+<script src="assets/site.js?v=20261223" defer></script>
+</body>
+</html>
