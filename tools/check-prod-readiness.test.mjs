@@ -21,6 +21,8 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
   mkdirSync(join(tmp, '.well-known'), { recursive: true });
   for (const f of [
     'index.html',
+    'en.html',
+    'es.html',
     'duvidas.html',
     'llms.txt',
     'llms-full.txt',
@@ -30,7 +32,7 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
     'sitemap.xml',
   ]) {
     let content = readFileSync(join(repoRoot, f), 'utf8');
-    if (['index.html', 'duvidas.html', 'llms-full.txt', '.well-known/ai-plugin.json'].includes(f)) {
+    if (['index.html', 'en.html', 'es.html', 'duvidas.html', 'llms-full.txt', '.well-known/ai-plugin.json'].includes(f)) {
       content = content.replace(
         /https:\/\/(?:dev\.|staging\.)?presenca\.borysta\.com(?=\/(?:app|api\/public\/openapi\.json))/g,
         `https://${targetHost}`,
@@ -191,11 +193,12 @@ test('validates JSON-LD in index.html, CSP init.js hash bridge, and referral san
   assert.ok(!duvidasHtml.includes('>Criar conta<'), 'duvidas.html must not keep self-service Criar conta CTA');
 
   assert.ok(indexHtml.includes('<h3>Quem precisa voltar, volta.</h3>'), 'Recall tab title must match Anna report');
-  assert.ok(indexHtml.includes('src="assets/img/app/recall.webp" width="1600" height="1000"'), 'Recall screenshot must declare 1600x1000');
+  assert.ok(indexHtml.includes('src="assets/img/tela/recall.webp" width="1800" height="1125"'), 'Recall screenshot must declare 1800x1125');
   const siteCss = readFileSync(join(repoRoot, 'assets/site.css'), 'utf8');
-  assert.match(siteCss, /\.figs__note\s*\{[^}]*font-size:\s*14px;/, '.figs__note must respect 14px minimum font-size');
+  assert.match(siteCss, /\.feat__note\s*\{[^}]*font-size:\s*14px;/, '.feat__note must respect 14px minimum font-size');
+  const legalCss = readFileSync(join(repoRoot, 'assets/legal.css'), 'utf8');
   assert.match(
-    siteCss,
+    legalCss,
     /\.legal__meta code,\s*\.legal__lead code\s*\{[^}]*word-break:\s*break-all;/,
     'legal hash <code> elements must wrap on narrow mobile viewports',
   );

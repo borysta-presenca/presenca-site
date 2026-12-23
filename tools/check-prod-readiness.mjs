@@ -57,6 +57,8 @@ export function evaluateSiteReadiness({
   const read = (relPath) => readFileSync(resolve(rootDir, relPath), 'utf8');
 
   const indexHtml = read('index.html');
+  const enHtml = read('en.html');
+  const esHtml = read('es.html');
   const duvidasHtml = read('duvidas.html');
   const llmsTxt = read('llms.txt');
   const llmsFullTxt = read('llms-full.txt');
@@ -68,6 +70,8 @@ export function evaluateSiteReadiness({
   // 1. Always enforce official corporate data, plans & DPO contact across all branches
   const allCatalogFiles = [
     ['index.html', indexHtml],
+    ['en.html', enHtml],
+    ['es.html', esHtml],
     ['duvidas.html', duvidasHtml],
     ['llms.txt', llmsTxt],
     ['llms-full.txt', llmsFullTxt],
@@ -147,6 +151,8 @@ export function evaluateSiteReadiness({
   // 2. Enforce /app/#/ SPA mount path (no root /#/login or /#/cadastro collision) & strict CSP (no inline JS)
   for (const [name, html] of [
     ['index.html', indexHtml],
+    ['en.html', enHtml],
+    ['es.html', esHtml],
     ['duvidas.html', duvidasHtml],
     ['politica-de-privacidade.html', privacyHtml],
     ['termos-de-uso.html', termsHtml],
@@ -163,6 +169,8 @@ export function evaluateSiteReadiness({
 
   for (const [name, content] of [
     ['index.html', indexHtml],
+    ['en.html', enHtml],
+    ['es.html', esHtml],
     ['duvidas.html', duvidasHtml],
     ['llms-full.txt', llmsFullTxt],
   ]) {
@@ -173,6 +181,8 @@ export function evaluateSiteReadiness({
 
   for (const [name, html] of [
     ['index.html', indexHtml],
+    ['en.html', enHtml],
+    ['es.html', esHtml],
     ['duvidas.html', duvidasHtml],
   ]) {
     if (/data-dialog|data-login\b|<dialog\b[^>]*class\s*=\s*["'][^"']*login/i.test(html)) {
@@ -291,6 +301,8 @@ export function evaluateSiteReadiness({
   // 4. Environment URL isolation (develop vs homol vs main)
   const urlBearingFiles = [
     ['index.html', indexHtml],
+    ['en.html', enHtml],
+    ['es.html', esHtml],
     ['duvidas.html', duvidasHtml],
     ['llms.txt', llmsTxt],
     ['llms-full.txt', llmsFullTxt],
