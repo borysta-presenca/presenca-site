@@ -9,7 +9,7 @@ The public website of Presença, the smart schedule with an AI assistant by Bory
 | `index.html` | The home page (redesign of 23.12.2026): white top bar with the language switch, the hero with the access form, a navy stage with the week calendar of the platform and a running conversation in a phone, 19:30 at the front desk without and with Presença as a slider, the views of front desk, professional and management, four features with the screens of the platform and four short facts with the payment methods, who it is for with five photographs, six questions with the link to all questions, the closing with the access form, and the footer with the contact block and the legal pages |
 | `en.html`, `es.html` | The home page in English and Spanish. Both are translations of `index.html` and must change together with it; `en.html` uses the English screens in `assets/img/tela/en/` |
 | `duvidas.html` | All questions (the six of the home page and eight more), with the top bar and footer of the home page, in Portuguese |
-| `politica-de-privacidade.html`, `termos-de-uso.html` | Privacy policy (V3.0, final) and Terms of Use / Order / DPA (V3.0, carrying a temporary draft notice until final legal review), linked in the footer of every page and listed in `sitemap.xml`. Their texts are unchanged; they load `assets/legal.css` |
+| `politica-de-privacidade.html`, `termos-de-uso.html` | Privacy policy (V3.0, final) and Terms of Use / Order / DPA (V3.0, final since 23.12.2026), linked in the footer of every page and listed in `sitemap.xml`. Their texts are unchanged; they load `assets/legal.css` |
 | `assets/site.css` | All styles of the home pages and the questions page. Colours are tokens at the top, the parts follow in the order of the page, depth and motion come last |
 | `assets/legal.css` | The styles of the two legal pages: the stylesheet of the page before the redesign, kept as it was so the legal pages look and read as before |
 | `assets/init.js` | Pre-paint `.js` class toggle (strict CSP `script-src 'self'`) and automatic redirect of legacy root hash URLs (`/#/login`, `/#/convite/...`) to `/app/#/...` |
@@ -51,7 +51,6 @@ Infrastructure is managed via Terraform in `infra/terraform/` (`environments/dev
 
 ## Pending cleanups
 
-- Remove the temporary draft notice on `termos-de-uso.html` once legal review of Terms/DPA/Order 3.0 closes (updating hashes if any clause changes). The time-boxed `LGPD-01` exception in `tools/check-prod-readiness.mjs` ended on 14.12.2026, so the gate blocks every merge to `main` until then.
 - Decide on naming "WhatsApp" (see above); the sentence in the hero stage then changes in all three languages.
 - `en.html` and `es.html` are written by hand from `index.html` with a string table that lives outside this repository; moving that tool into `tools/` is open.
 - No longer used since the redesign, kept until their removal is approved: `assets/video/` (hero film), the pictures directly in `assets/img/`, the screens in `assets/img/app/`, `assets/logo/presenca-navy.svg`, and the tools named above. Kept from earlier rounds: `assets/img/marca-*.jpg`, `assets/img/medica-*.webp`, `assets/img/rede.svg`, `assets/img/faixa.jpg`, `recepcao.jpg`, `mundo-*.jpg` and `assets/img/app/passo-*.webp`.
