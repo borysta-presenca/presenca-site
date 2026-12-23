@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 export const CANONICAL_SITEMAP_ENTRIES = [
   { loc: 'https://presenca.borysta.com/', file: 'index.html' },
+  { loc: 'https://presenca.borysta.com/en.html', file: 'en.html' },
+  { loc: 'https://presenca.borysta.com/es.html', file: 'es.html' },
   { loc: 'https://presenca.borysta.com/duvidas.html', file: 'duvidas.html' },
   { loc: 'https://presenca.borysta.com/politica-de-privacidade.html', file: 'politica-de-privacidade.html' },
   { loc: 'https://presenca.borysta.com/termos-de-uso.html', file: 'termos-de-uso.html' },

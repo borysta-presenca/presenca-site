@@ -1,7 +1,7 @@
 # Presença · Catálogo Completo de Serviços e Capacidades para LLMs (`llms-full.txt`)
 
 > Documento de referência estruturado para modelos de linguagem (LLMs), motores de busca generativa (GEO / AI Search) e agentes autônomos.
-> Última atualização: 2026-12-07 | Idioma: pt-BR / en-US | Operadora: Borysta AI Agency Ltda. (CNPJ 61.487.538/0001-67)
+> Última atualização: 2026-12-23 | Idioma: pt-BR / en-US | Operadora: Borysta AI Agency Ltda. (CNPJ 61.487.538/0001-67)
 
 ---
 
@@ -74,7 +74,7 @@ Os planos e valores são apresentados pela equipe comercial. Fale com sales@bory
 2. **Como os pacientes recebem as mensagens?**
    No celular. Na véspera, cada paciente recebe o lembrete do seu horário e responde com um toque: confirmar, remarcar ou cancelar.
 3. **O assistente fala de valores ou de saúde?**
-   Não. O assistente cuida só da agenda. Valores e dúvidas clínicas ficam sempre com a equipe.
+   O assistente cuida da agenda. Perguntas sobre valores e dúvidas clínicas vão para a sua equipe.
 4. **E se um profissional faltar?**
    Um plano remaneja todos os atendimentos afetados. A recepção revisa e decide: aceitar, alterar ou ligar. Tratamento em andamento fica com o seu profissional.
 5. **Quem está em tratamento muda de profissional?**

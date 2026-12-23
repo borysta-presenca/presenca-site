@@ -36,6 +36,8 @@ Os planos e valores são apresentados pela equipe comercial. Fale com sales@bory
 ## Páginas
 
 - [Site Institucional](https://presenca.borysta.com/)
+- [English version](https://presenca.borysta.com/en.html)
+- [Versión en español](https://presenca.borysta.com/es.html)
 - [Dúvidas Frequentes (FAQ)](https://presenca.borysta.com/duvidas.html)
 - [Catálogo Completo em Markdown (`llms-full.txt`)](https://presenca.borysta.com/llms-full.txt)
 
