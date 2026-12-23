@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261223">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@
       "name": "O assistente fala de valores ou de saúde?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Não. O assistente cuida só da agenda. Valores e dúvidas clínicas ficam sempre com a equipe."
+        "text": "O assistente cuida da agenda. Perguntas sobre valores e dúvidas clínicas vão para a sua equipe."
       }
     },
     {
@@ -74,151 +74,161 @@
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="head">
-  <div class="wrap head__in">
+<header class="nav">
+  <div class="wrap nav__in">
     <a class="brand" href="./" aria-label="Presença por Borysta, início">
       <img class="brand__b" src="assets/logo/borysta.png" width="720" height="254" alt="">
       <span class="brand__sep" aria-hidden="true"></span>
-      <img class="brand__p" src="assets/logo/presenca-navy.svg" width="1376" height="446" alt="">
+      <img class="brand__p" src="assets/logo/presenca.svg" width="1376" height="446" alt="">
     </a>
-    <nav class="nav" aria-label="Principal">
+    <nav class="nav__links" aria-label="Seções">
       <a href="./#como-funciona">Como funciona</a>
       <a href="./#plataforma">Plataforma</a>
       <a href="./#para-quem">Para quem é</a>
       <a href="./#duvidas">Dúvidas</a>
-      <a href="./#contato">Contato</a>
     </nav>
-    <div class="head__acts">
-      <a class="head__login" href="https://dev.presenca.borysta.com/app/#/login" data-app="login">Entrar</a>
-      <a class="btn" href="https://dev.presenca.borysta.com/app/#/cadastro" data-app="cadastro">Solicitar acesso</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>Menu</button>
+    <div class="nav__act">
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="page" data-lang>PT</a>
+        <a href="en.html" lang="en" hreflang="en" aria-label="English" data-lang>EN</a>
+        <a href="es.html" lang="es" hreflang="es" aria-label="Español" data-lang>ES</a>
+      </div>
+      <a class="nav__login" href="https://dev.presenca.borysta.com/app/#/login">Entrar</a>
+      <a class="btn btn--navy" href="./#acesso">Solicitar acesso</a>
+      <details class="menu" data-menu>
+        <summary aria-label="Menu"><span class="menu__bars" aria-hidden="true"><i></i><i></i></span></summary>
+        <nav class="menu__panel" aria-label="Menu">
+          <a href="./#como-funciona">Como funciona</a>
+          <a href="./#plataforma">Plataforma</a>
+          <a href="./#para-quem">Para quem é</a>
+          <a href="./#duvidas">Dúvidas</a>
+          <a href="https://dev.presenca.borysta.com/app/#/login">Entrar</a>
+          <div class="lang lang--menu" role="group" aria-label="Idioma">
+            <a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="page" data-lang>PT</a>
+            <a href="en.html" lang="en" hreflang="en" aria-label="English" data-lang>EN</a>
+            <a href="es.html" lang="es" hreflang="es" aria-label="Español" data-lang>ES</a>
+          </div>
+        </nav>
+      </details>
     </div>
-  </div>
-  <div class="drawer" id="menu" hidden data-drawer>
-    <nav class="wrap drawer__in" aria-label="Menu">
-      <a href="./#como-funciona">Como funciona</a>
-      <a href="./#plataforma">Plataforma</a>
-      <a href="./#para-quem">Para quem é</a>
-      <a href="./#duvidas">Dúvidas</a>
-      <a href="./#contato">Contato</a>
-      <span class="drawer__acts">
-        <a class="btn btn--line" href="https://dev.presenca.borysta.com/app/#/login">Entrar</a>
-        <a class="btn" href="https://dev.presenca.borysta.com/app/#/cadastro">Solicitar acesso</a>
-      </span>
-    </nav>
   </div>
 </header>
 
 <main id="conteudo">
-
-<section class="duvidas duvidas--page" aria-labelledby="duv-t">
-  <div class="wrap duvidas__in">
-    <h1 class="center" id="duv-t">Dúvidas frequentes</h1>
-    <details>
-      <summary>A Presença substitui o sistema que eu uso hoje?</summary>
-      <p>A Presença é a agenda da sua clínica, com mensagens e assistente. Integrações com outros sistemas vêm depois, quando a sua clínica precisar.</p>
-    </details>
-    <details>
-      <summary>Como os pacientes recebem as mensagens?</summary>
-      <p>No celular. Na véspera, cada paciente recebe o lembrete do seu horário e responde com um toque: confirmar, remarcar ou cancelar.</p>
-    </details>
-    <details>
-      <summary>O assistente fala de valores ou de saúde?</summary>
-      <p>Não. O assistente cuida só da agenda. Valores e dúvidas clínicas ficam sempre com a equipe.</p>
-    </details>
-    <details>
-      <summary>E se um profissional faltar?</summary>
-      <p>Um plano remaneja todos os atendimentos afetados. A recepção revisa e decide: aceitar, alterar ou ligar. Tratamento em andamento fica com o seu profissional.</p>
-    </details>
-    <details>
-      <summary>Como eu começo?</summary>
-      <p>Solicite o acesso da clínica pelo site ou em <a href="mailto:sales@borysta.com">sales@borysta.com</a>. Nossa equipe acompanha a ativação inicial da conta, agenda, equipe e salas com você.</p>
-    </details>
-    <details>
-      <summary>A Presença usa inteligência artificial?</summary>
-      <p>Sim. Um assistente de IA conduz as conversas de agenda pelas regras da sua clínica. Dúvidas clínicas e valores ficam sempre com a equipe.</p>
-    </details>
-    <details>
-      <summary>Quem está em tratamento muda de profissional?</summary>
-      <p>Não. Quem está em tratamento em andamento fica com o seu profissional e nunca é remarcado automaticamente.</p>
-    </details>
-    <details>
-      <summary>A equipe pode assumir uma conversa?</summary>
-      <p>Sim. Todas as conversas ficam em uma só caixa de entrada. A equipe assume qualquer conversa a qualquer momento, e cada ação do assistente pode ser desfeita com um clique.</p>
-    </details>
-    <details>
-      <summary>O paciente pode mandar áudio?</summary>
-      <p>Pode. Áudios e imagens vão para a recepção, e uma pessoa da equipe ouve e responde.</p>
-    </details>
-    <details>
-      <summary>Quem vê os dados dos pacientes?</summary>
-      <p>Cada perfil da equipe vê só a sua área, e cada ação fica registrada. Os consentimentos são guardados por finalidade, e a clínica pode exportar os seus dados a qualquer momento.</p>
-    </details>
-    <details>
-      <summary>Funciona no celular?</summary>
-      <p>Sim. A Presença funciona no celular como aplicativo, no modo claro e no modo escuro.</p>
-    </details>
-    <details>
-      <summary>A Presença emite notas fiscais?</summary>
-      <p>Não. A Presença envia ao paciente a nota fiscal da sua clínica em PDF, a partir do plano Advanced.</p>
-    </details>
-    <details>
-      <summary>Como posso pagar?</summary>
-      <p>Por Pix Automático, Pix ou boleto bancário.</p>
-    </details>
-    <p class="center duvidas__more">Ainda tem alguma dúvida? <a href="mailto:sales@borysta.com">Fale com a gente</a></p>
-  </div>
-</section>
-
+  <section class="faqpage" aria-labelledby="duv-t">
+    <div class="wrap">
+      <h1 id="duv-t">Dúvidas frequentes</h1>
+      <div class="faq__list">
+        <details>
+          <summary>A Presença substitui o sistema que eu uso hoje?</summary>
+          <p>A Presença é a agenda da sua clínica, com mensagens e assistente. Integrações com outros sistemas vêm depois, quando a sua clínica precisar.</p>
+        </details>
+        <details>
+          <summary>Como os pacientes recebem as mensagens?</summary>
+          <p>No celular. Na véspera, cada paciente recebe o lembrete do seu horário e responde com um toque: confirmar, remarcar ou cancelar.</p>
+        </details>
+        <details>
+          <summary>O assistente responde com a recepção fechada?</summary>
+          <p>Sim. O assistente responde às mensagens de agenda também à noite, e a recepção encontra tudo registrado pela manhã.</p>
+        </details>
+        <details>
+          <summary>O assistente fala de valores ou de saúde?</summary>
+          <p>O assistente cuida da agenda. Perguntas sobre valores e dúvidas clínicas vão para a sua equipe.</p>
+        </details>
+        <details>
+          <summary>E se um profissional faltar?</summary>
+          <p>Um plano remaneja todos os atendimentos afetados. A recepção revisa e decide: aceitar, alterar ou ligar. Tratamento em andamento fica com o seu profissional.</p>
+        </details>
+        <details>
+          <summary>Como eu começo?</summary>
+          <p>Solicite o acesso da clínica pelo site ou em <a href="mailto:sales@borysta.com">sales@borysta.com</a>. Nossa equipe acompanha a ativação inicial da conta, agenda, equipe e salas com você.</p>
+        </details>
+        <details>
+          <summary>A Presença usa inteligência artificial?</summary>
+          <p>Sim. Um assistente de IA conduz as conversas de agenda pelas regras da sua clínica. Perguntas sobre valores e dúvidas clínicas vão para a sua equipe.</p>
+        </details>
+        <details>
+          <summary>Quem está em tratamento muda de profissional?</summary>
+          <p>Não. Quem está em tratamento em andamento fica com o seu profissional e nunca é remarcado automaticamente.</p>
+        </details>
+        <details>
+          <summary>A equipe pode assumir uma conversa?</summary>
+          <p>Sim. Todas as conversas ficam em uma só caixa de entrada. A equipe assume qualquer conversa a qualquer momento, e cada ação do assistente pode ser desfeita com um clique.</p>
+        </details>
+        <details>
+          <summary>O paciente pode mandar áudio?</summary>
+          <p>Pode. Áudios e imagens vão para a recepção, e uma pessoa da equipe ouve e responde.</p>
+        </details>
+        <details>
+          <summary>Quem vê os dados dos pacientes?</summary>
+          <p>Cada perfil da equipe vê só a sua área, e cada ação fica registrada. Os consentimentos são guardados por finalidade, e a clínica pode exportar os seus dados a qualquer momento.</p>
+        </details>
+        <details>
+          <summary>Funciona no celular?</summary>
+          <p>Sim. A Presença funciona no celular como aplicativo, no modo claro e no modo escuro.</p>
+        </details>
+        <details>
+          <summary>A Presença emite notas fiscais?</summary>
+          <p>Não. A Presença envia ao paciente a nota fiscal da sua clínica em PDF, a partir do plano Advanced.</p>
+        </details>
+        <details>
+          <summary>Como posso pagar?</summary>
+          <p>Por Pix Automático, Pix ou boleto bancário.</p>
+        </details>
+      </div>
+      <p class="faqpage__more">Ainda tem alguma dúvida? <a class="btn btn--navy" href="mailto:sales@borysta.com">Fale com a gente</a></p>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
+    <p class="foot__line">Qualidade alemã e brasileira, feita em Fortaleza.</p>
     <div class="foot__grid">
       <div class="foot__brand">
-        <a class="foot__logo" href="./" aria-label="Presença por Borysta, início">
-          <img src="assets/logo/borysta.png" width="720" height="254" alt="">
-          <span aria-hidden="true"></span>
-          <img src="assets/logo/presenca-white.svg" width="1376" height="446" alt="">
-        </a>
+        <img src="assets/logo/presenca-branco.svg" width="1376" height="446" loading="lazy" alt="Presença by Borysta">
         <p>A Presença é uma agenda inteligente com assistente de IA, desenvolvida e operada pela Borysta AI Agency.</p>
       </div>
-      <div>
-        <h3>Contato</h3>
-        <ul>
+      <nav aria-labelledby="foot-contato">
+        <h3 id="foot-contato">Contato</h3>
+        <ul role="list">
           <li><a href="mailto:sales@borysta.com">sales@borysta.com</a></li>
           <li><a href="mailto:support@borysta.com">support@borysta.com</a></li>
-          <li><a href="https://www.instagram.com/borysta.ia" rel="noopener">Instagram @borysta.ia</a></li>
+          <li><a href="https://www.instagram.com/borysta.ia/">Instagram @borysta.ia</a></li>
           <li><a href="https://borysta.com">borysta.com</a></li>
         </ul>
-      </div>
-      <nav aria-labelledby="fp-t">
-        <h3 id="fp-t">Presença</h3>
-        <ul>
+      </nav>
+      <nav aria-labelledby="foot-presenca">
+        <h3 id="foot-presenca">Presença</h3>
+        <ul role="list">
           <li><a href="./#como-funciona">Como funciona</a></li>
           <li><a href="./#plataforma">Plataforma</a></li>
           <li><a href="./#para-quem">Para quem é</a></li>
           <li><a href="duvidas.html" aria-current="page">Dúvidas</a></li>
           <li><a href="https://dev.presenca.borysta.com/app/#/login">Entrar</a></li>
-          <li><a href="https://dev.presenca.borysta.com/app/#/cadastro">Solicitar acesso</a></li>
+          <li><a href="./#acesso">Solicitar acesso</a></li>
         </ul>
       </nav>
-      <nav aria-labelledby="ft-t">
-        <h3 id="ft-t">Transparência</h3>
-        <ul>
+      <nav aria-labelledby="foot-transp">
+        <h3 id="foot-transp">Transparência</h3>
+        <ul role="list">
           <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
           <li><a href="termos-de-uso.html">Termos de Uso</a></li>
         </ul>
       </nav>
     </div>
-    <div class="foot__bottom">
+    <div class="foot__legal">
       <p>© 2026 Borysta AI Agency Ltda. · CNPJ 61.487.538/0001-67 · Av. Eusébio de Queiroz, nº 1450, Sala 20 Altos, Tamatanduba, Eusébio/CE, CEP 61.768-680</p>
-      <p>Fotos e vídeo: Pexels. Telas e números: clínica de demonstração, dados fictícios.</p>
-      <p><a href="./">Voltar ao topo</a></p>
+      <div class="lang lang--foot" role="group" aria-label="Idioma">
+        <a href="./" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="page" data-lang>PT</a>
+        <a href="en.html" lang="en" hreflang="en" aria-label="English" data-lang>EN</a>
+        <a href="es.html" lang="es" hreflang="es" aria-label="Español" data-lang>ES</a>
+      </div>
+      <p><a href="#conteudo">Voltar ao topo</a></p>
     </div>
   </div>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=20261223" defer></script>
 </body>
 </html>
