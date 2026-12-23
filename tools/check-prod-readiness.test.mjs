@@ -21,6 +21,8 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
   mkdirSync(join(tmp, '.well-known'), { recursive: true });
   for (const f of [
     'index.html',
+    'en.html',
+    'es.html',
     'duvidas.html',
     'llms.txt',
     'llms-full.txt',
@@ -30,7 +32,7 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
     'sitemap.xml',
   ]) {
     let content = readFileSync(join(repoRoot, f), 'utf8');
-    if (['index.html', 'duvidas.html', 'llms-full.txt', '.well-known/ai-plugin.json'].includes(f)) {
+    if (['index.html', 'en.html', 'es.html', 'duvidas.html', 'llms-full.txt', '.well-known/ai-plugin.json'].includes(f)) {
       content = content.replace(
         /https:\/\/(?:dev\.|staging\.)?presenca\.borysta\.com(?=\/(?:app|api\/public\/openapi\.json))/g,
         `https://${targetHost}`,
@@ -40,7 +42,17 @@ function copyFixtureSite(tmp, targetHost = 'dev.presenca.borysta.com') {
   }
 }
 
-test('passes on develop with V3.0 legal pages published (only temporary approved Terms draft warning) when corporate data, CSP, and /app/ paths are valid', () => {
+// The published Terms are final since 2026-12-23 and carry no draft notice. The time-boxed W3 exception stays in
+// the gate, so its tests put the approved notice back into the fixture copy.
+function addTermsDraftNotice(tmp) {
+  const path = join(tmp, 'termos-de-uso.html');
+  const html = readFileSync(path, 'utf8');
+  const heading = '<h1>Termos de Uso e Contrato de Tratamento de Dados</h1>';
+  assert.ok(html.includes(heading), 'fixture Terms page must keep its main heading');
+  writeFileSync(path, html.replace(heading, `<p class="legal__lead">${TERMS_DRAFT_NOTICE_TEXT}</p>\n${heading}`), 'utf8');
+}
+
+test('passes on develop with final V3.0 legal pages published (no legal draft warning) when corporate data, CSP, and /app/ paths are valid', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-dev-'));
   try {
     copyFixtureSite(tmp, 'dev.presenca.borysta.com');
@@ -54,8 +66,7 @@ test('passes on develop with V3.0 legal pages published (only temporary approved
     assert.equal(res.ok, true, `Expected develop gate to pass, got errors: ${res.errors.join('; ')}`);
     assert.equal(res.isMainTarget, false);
     const lgpd01Warnings = res.warnings.filter((w) => w.includes('[LGPD-01]'));
-    assert.equal(lgpd01Warnings.length, 1);
-    assert.ok(lgpd01Warnings[0].includes('termos-de-uso.html carries temporary approved draft notice'));
+    assert.equal(lgpd01Warnings.length, 0, 'final Terms must not raise a legal draft warning');
     assert.equal(res.warnings.filter((w) => w.includes('politica-de-privacidade.html')).length, 0);
     assert.ok(res.warnings.some((w) => w.includes('[PROD-URL] index.html')));
   } finally {
@@ -191,11 +202,12 @@ test('validates JSON-LD in index.html, CSP init.js hash bridge, and referral san
   assert.ok(!duvidasHtml.includes('>Criar conta<'), 'duvidas.html must not keep self-service Criar conta CTA');
 
   assert.ok(indexHtml.includes('<h3>Quem precisa voltar, volta.</h3>'), 'Recall tab title must match Anna report');
-  assert.ok(indexHtml.includes('src="assets/img/app/recall.webp" width="1600" height="1000"'), 'Recall screenshot must declare 1600x1000');
+  assert.ok(indexHtml.includes('src="assets/img/tela/recall.webp" width="1800" height="1125"'), 'Recall screenshot must declare 1800x1125');
   const siteCss = readFileSync(join(repoRoot, 'assets/site.css'), 'utf8');
-  assert.match(siteCss, /\.figs__note\s*\{[^}]*font-size:\s*14px;/, '.figs__note must respect 14px minimum font-size');
+  assert.match(siteCss, /\.feat__note\s*\{[^}]*font-size:\s*14px;/, '.feat__note must respect 14px minimum font-size');
+  const legalCss = readFileSync(join(repoRoot, 'assets/legal.css'), 'utf8');
   assert.match(
-    siteCss,
+    legalCss,
     /\.legal__meta code,\s*\.legal__lead code\s*\{[^}]*word-break:\s*break-all;/,
     'legal hash <code> elements must wrap on narrow mobile viewports',
   );
@@ -215,7 +227,7 @@ test('enforces Legal V3.0 content (Privacy Policy 3.0 + Terms/DPA/Order 3.0), cl
     assert.equal(clean.ok, true, `Expected clean prod legal V3 to pass, got: ${clean.errors.join('; ')}`);
 
     const termsContent = readFileSync(join(tmp, 'termos-de-uso.html'), 'utf8');
-    assert.ok(termsContent.includes(TERMS_DRAFT_NOTICE_TEXT));
+    assert.ok(!termsContent.includes(TERMS_DRAFT_NOTICE_TEXT), 'published Terms are final and carry no draft notice');
     assert.ok(termsContent.includes('<h2>Anexo I: Contrato de Tratamento de Dados Pessoais (DPA)</h2>'));
     assert.ok(termsContent.includes('eef2ec0c36d44207e8073281a603a06f71e7ac323e7d8640a3de9e672576bdbe'));
     assert.ok(termsContent.includes('9f3951fb183a404d8c4611508158a8f7225f45c2393463dd626078502a7dbba3'));
@@ -298,8 +310,20 @@ test('enforces LGPD-02 payment methods (Pix Automático + boleto bancário) acro
 test('W3 LGPD-01 exception allows exact draft notice ONLY on termos-de-uso.html until deadline, blocks after deadline, and always blocks politica-de-privacidade.html or noindex', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'presenca-site-w3-gate-'));
   try {
-    // 1. On deadline day (inclusive): termos-de-uso.html passes main with warning
+    // 0. The published final Terms pass main after the deadline, without any legal draft warning
     copyFixtureSite(tmp, 'presenca.borysta.com');
+    const finalTerms = evaluateSiteReadiness({
+      rootDir: tmp,
+      baseRef: 'main',
+      refName: 'homol',
+      enforceProd: true,
+      now: AFTER_DRAFT_DEADLINE,
+    });
+    assert.equal(finalTerms.ok, true, `Expected final Terms to pass main after the deadline, got: ${finalTerms.errors.join('; ')}`);
+    assert.equal(finalTerms.warnings.filter((w) => w.includes('[LGPD-01]')).length, 0);
+
+    // 1. On deadline day (inclusive): termos-de-uso.html with the approved notice passes main with warning
+    addTermsDraftNotice(tmp);
     const onDeadline = evaluateSiteReadiness({
       rootDir: tmp,
       baseRef: 'main',
