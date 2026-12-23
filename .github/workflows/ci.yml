@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/site-dist
           mkdir -p /tmp/site-dist
-          cp index.html duvidas.html politica-de-privacidade.html termos-de-uso.html /tmp/site-dist/
+          cp index.html en.html es.html duvidas.html politica-de-privacidade.html termos-de-uso.html /tmp/site-dist/
           cp robots.txt sitemap.xml llms.txt llms-full.txt /tmp/site-dist/
           cp -R assets /tmp/site-dist/assets
           cp -R .well-known /tmp/site-dist/.well-known
@@ -193,7 +193,7 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/site-dist
           mkdir -p /tmp/site-dist
-          cp index.html duvidas.html politica-de-privacidade.html termos-de-uso.html /tmp/site-dist/
+          cp index.html en.html es.html duvidas.html politica-de-privacidade.html termos-de-uso.html /tmp/site-dist/
           cp robots.txt sitemap.xml llms.txt llms-full.txt /tmp/site-dist/
           cp -R assets /tmp/site-dist/assets
           cp -R .well-known /tmp/site-dist/.well-known
@@ -280,7 +280,7 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/site-dist
           mkdir -p /tmp/site-dist
-          cp index.html duvidas.html politica-de-privacidade.html termos-de-uso.html /tmp/site-dist/
+          cp index.html en.html es.html duvidas.html politica-de-privacidade.html termos-de-uso.html /tmp/site-dist/
           cp robots.txt sitemap.xml llms.txt llms-full.txt /tmp/site-dist/
           cp -R assets /tmp/site-dist/assets
           cp -R .well-known /tmp/site-dist/.well-known

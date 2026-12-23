@@ -1,28 +1,26 @@
 # presenca.borysta.com
 
-The public website of Presença, the smart schedule with an AI assistant by Borysta. One static page in Brazilian Portuguese, a page with all questions and two legal pages: no build step, no framework, no third-party requests, no cookies.
+The public website of Presença, the smart schedule with an AI assistant by Borysta. The home page in Brazilian Portuguese, English and Spanish, a page with all questions and two legal pages: no build step, no framework, no third-party requests, no cookies.
 
 ## What is here
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The page (round 3, 25.10.2026, changed in round 4 on 26.10.2026), built on the structure of a large Brazilian fintech landing page in Presença's colours: white header, navy hero with the sign-up card and the office film up to the right edge, without and with Presença as a switch over three drawn situations, the clinic in a notebook and a phone with six features in fine frames and the payment methods, the platform inside (seven tabs with real screens of the demo clinic) and one example message, who it is for, the demo figures with the counter, the segments as wordmarks, the professional's day on the phone, five questions with the button to all questions, and the footer with the contact block and the legal pages |
-| `duvidas.html` | All questions (the five of the home page and eight more), with the header and footer of the home page |
-| `politica-de-privacidade.html`, `termos-de-uso.html` | Privacy policy (V3.0, final) and Terms of Use / Order / DPA (V3.0, carrying a temporary draft notice until final legal review), linked in the footer of every page and listed in `sitemap.xml` |
-| `assets/site.css` | All styles. Colours and the one radius are tokens at the top, the parts follow in the order of the page, the widths (1180, 960, 720 px) come last |
+| `index.html` | The home page (redesign of 23.12.2026): white top bar with the language switch, the hero with the access form, a navy stage with the week calendar of the platform and a running conversation in a phone, 19:30 at the front desk without and with Presença as a slider, the views of front desk, professional and management, four features with the screens of the platform and four short facts with the payment methods, who it is for with five photographs, six questions with the link to all questions, the closing with the access form, and the footer with the contact block and the legal pages |
+| `en.html`, `es.html` | The home page in English and Spanish. Both are translations of `index.html` and must change together with it; `en.html` uses the English screens in `assets/img/tela/en/` |
+| `duvidas.html` | All questions (the six of the home page and eight more), with the top bar and footer of the home page, in Portuguese |
+| `politica-de-privacidade.html`, `termos-de-uso.html` | Privacy policy (V3.0, final) and Terms of Use / Order / DPA (V3.0, final since 23.12.2026), linked in the footer of every page and listed in `sitemap.xml`. Their texts are unchanged; they load `assets/legal.css` |
+| `assets/site.css` | All styles of the home pages and the questions page. Colours are tokens at the top, the parts follow in the order of the page, depth and motion come last |
+| `assets/legal.css` | The styles of the two legal pages: the stylesheet of the page before the redesign, kept as it was so the legal pages look and read as before |
 | `assets/init.js` | Pre-paint `.js` class toggle (strict CSP `script-src 'self'`) and automatic redirect of legacy root hash URLs (`/#/login`, `/#/convite/...`) to `/app/#/...` |
-| `assets/site.js` | The living parts: mobile menu, the menu mark for the section in view, the hero film with its pause button, the pictures that open once, the switch between without and with, the counter, tabs, the agenda before and after, and the sign-up card. The page reads and works without it |
+| `assets/site.js` | The living parts: the menu for narrow windows, the mark on the menu for the section in view, the conversation in the phone, the slider between without and with, the tabs, the features whose picture follows the text, the full-size view of a screen, the access forms and the referral code. The page reads and works without it |
 | `assets/fonts/` | Figtree 400 to 800 as woff2, self-hosted (no Google Fonts, no visitor data leaves the site) |
-| `assets/img/` | Photographs from the Presença and Borysta pools (Pexels licence), cut and graded by `tools/photos.py` |
-| `assets/video/` | The hero film (Pexels 32952038, the same eight-second cut as on the Borysta site) without sound: 1920 × 1080 for wide windows, 960 × 540 for phones and tablets, and its first frame as the still |
-| `assets/img/app/` | Screens of the click dummy (`Borysta_App_Presenca-Demo_PT-EN.html`, state of 07.10.2026) with its demo clinic and fictitious data, 1600 × 1000 px as WebP, and `meu-dia.webp`, the role Dentista on a phone (780 × 1688 px) |
+| `assets/img/tela/` | Screens of the platform, taken from the demo clinic of the app (build of 14.12.2026) as WebP: the week calendar (2200 × 1375 px and a crop for phones), seven screens at 1800 × 1125 px and the professional's day on a phone (780 × 1688 px); `en/` holds the same screens with the app set to English |
+| `assets/img/foto/` | Five photographs of the segments (Pexels licence) and the front desk picture of the closing |
 | `assets/logo/` | Presença mark (navy and white), Borysta wordmark, favicon |
 | `tools/serve.mjs` | Local preview: `node tools/serve.mjs 8766` then open http://127.0.0.1:8766 |
-| `tools/check-prod-readiness.mjs` | LGPD & production readiness gate (`node tools/check-prod-readiness.mjs`): verifies official corporate data, plans and DPO contact on every branch, and blocks merges to `main` while `LGPD-01` legal placeholders or non-production app URLs remain |
-| `tools/photos.py` | Rebuilds `assets/img/` from the picture pools in the Borysta work folder; `python3 tools/photos.py sobre.jpg` rebuilds a single picture, `medica` the hero portrait |
-| `tools/cutout.swift` | Frees the hero portrait from its background with Apple's Vision framework (macOS 14 or later); `photos.py` compiles and calls it |
-| `tools/encode.swift` | Makes the two film sizes with Apple's AVFoundation: `swiftc -O tools/encode.swift -o /tmp/encode`, then `/tmp/encode <in.mp4> assets/video/hero-1080.mp4 1920 1080 3000000` and `... hero-540.mp4 960 540 900000` |
-| `tools/rede.py` | Draws `assets/img/rede.svg`, a network texture the page no longer uses |
+| `tools/check-prod-readiness.mjs` | LGPD & production readiness gate (`node tools/check-prod-readiness.mjs`): verifies official corporate data, plans and DPO contact on every branch, and blocks merges to `main` while `LGPD-01` legal placeholders or non-production app URLs remain. Since the redesign it also checks `en.html` and `es.html` |
+| `tools/photos.py`, `tools/cutout.swift`, `tools/encode.swift`, `tools/rede.py` | Picture and film tools of the page before the redesign; the new page does not use their output |
 | `CNAME`, `robots.txt`, `sitemap.xml` | GitHub Pages domain and the two files search engines ask for |
 
 ## The links into the app
@@ -43,15 +41,16 @@ Infrastructure is managed via Terraform in `infra/terraform/` (`environments/dev
 
 ## Rules the page follows
 
-- Presença colours as flat fields: navy `#042B54` as ink and dark field, a neutral grey `#F4F4F4` as the alternating ground, green `#39C526` for the main buttons (navy text, 6.2:1) and the counter, blue `#2B88B3` only as the fine frame of the feature fields, at low opacity. One typeface, Figtree.
-- The house list of 30 AI tells (vault note "KI-Merkmale im Design", 22.10.2026) applies in full: no gradients, no box shadows, no icons, no pastel fields, no lines of 1 px except the frames of the feature fields (approved for this page, 26.10.2026), no blur, no hover movement (buttons and links only change colour), no tick bullets, no AI symbol, no labels above headings, no step numbers. Buttons are fully round; fields, boxes, tabs and the message bubbles keep 4 px; only the drawn notebook and phones have the corners of a device. Section headings stand centred where the layout asks for it (approved for this page, 25.10.2026).
-- Every headline fits two lines at 1440, 768 and 390 px, running text is 16 to 17 px, nothing is smaller than 14 px.
-- Motion: the hero film plays muted in a loop and stops with its button ("Pausar", "Continuar"); with `prefers-reduced-motion` or without the script it stays a still. The photographs and screens below open once as they come into view (`data-reveal`), and the counter of the demo clinic counts up once to R$ 8.140 (screen readers get the final value). Texts and buttons stay still. Only `transform`, `opacity` and `clip-path` move; with `prefers-reduced-motion` everything stands at once, and without the script or in print nothing is hidden.
-- Content is never hidden when scripts fail: without the script all seven screens and both flows (without and with) stand one below the other, the counter shows its final value, and "Entrar" leads straight to the app.
-- Every name, time, clinic and figure on the page comes from the click dummy's demo clinic and is marked "Dados fictícios". No customer names, no testimonials: the one message shown is an example of the demo clinic and says so; the segments stand as words where other pages show customer logos.
-- "WhatsApp" is not named until Meta's approval; the page says "mensagens".
+- Presença colours: navy `#02152B` and `#042B54` as ink and dark fields, a light tone `#F1F5F9` for panels, green `#39C526` for the main buttons (navy text) and the marks. One typeface, Figtree.
+- The look of the redesign was approved for this page on 22.12.2026 and departs from the earlier house list on purpose: the navy fields carry a soft gradient, screens and devices stand with a shadow, and the green button has a glow. There are still no icons, no labels above headings, no step numbers and no lines of 1 px.
+- Every headline fits two lines at 1440, 768 and 390 px, running text is 16 to 20 px, nothing is smaller than 14 px apart from the drawn phone.
+- Motion: the conversation in the phone plays once and can be repeated; calendar and phone arrive one after the other and drift slightly on scroll; the slider performs its change once; the picture of the features follows the text in both scroll directions; headings, texts and pictures rise once as they come into view; buttons and screens lift under the pointer. Only `transform`, `opacity` and `clip-path` move, apart from two small marks. With `prefers-reduced-motion` everything stands at once, and without the script nothing is hidden.
+- Content is never hidden when scripts fail: without the script both sides of the comparison, all three views and all four features stand one below the other, and "Entrar" leads straight to the app.
+- The screens come from the demo clinic of the app. Since 22.12.2026 the page carries no notes about demo data or example pictures. No customer names, no testimonials, no prices.
+- "WhatsApp" is not named on `index.html` and `duvidas.html`: the gate still enforces "mensagens". Meta's approval was reported on 17.12.2026; lifting the rule is a decision for the owners of the gate.
 
 ## Pending cleanups
 
-- Remove the temporary draft notice on `termos-de-uso.html` and the time-boxed `LGPD-01` exception in `tools/check-prod-readiness.mjs` once legal review of Terms/DPA/Order 3.0 closes (updating hashes if any clause changes).
-- No longer used, kept until their removal is approved: `assets/img/marca-*.jpg` (six pictures of the first version), `assets/img/medica-*.webp` (the former hero portrait), `assets/img/rede.svg` with `tools/rede.py`, and since round 3 `assets/img/faixa.jpg`, `recepcao.jpg`, `mundo-*.jpg` (five) and `assets/img/app/passo-*.webp` (three).
+- Decide on naming "WhatsApp" (see above); the sentence in the hero stage then changes in all three languages.
+- `en.html` and `es.html` are written by hand from `index.html` with a string table that lives outside this repository; moving that tool into `tools/` is open.
+- No longer used since the redesign, kept until their removal is approved: `assets/video/` (hero film), the pictures directly in `assets/img/`, the screens in `assets/img/app/`, `assets/logo/presenca-navy.svg`, and the tools named above. Kept from earlier rounds: `assets/img/marca-*.jpg`, `assets/img/medica-*.webp`, `assets/img/rede.svg`, `assets/img/faixa.jpg`, `recepcao.jpg`, `mundo-*.jpg` and `assets/img/app/passo-*.webp`.
